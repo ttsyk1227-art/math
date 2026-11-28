@@ -11,3 +11,8 @@ services:
     buildCommand: echo "ビルドは不要です"
     staticPublishPath: .
     pullRequestPreviewsEnabled: false
+    # ブラウザが古いファイルを使い続けないように、開くたびに新しい版がないか確かめさせる
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache

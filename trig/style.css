@@ -169,8 +169,8 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
   line-height: 1.3;
   margin: 2px 0.1em;
 }
-.frac > span { padding: 0.08em 0.3em; }
-.frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.16em; }
+.frac > span { padding: 0.03em 0.3em; }
+.frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.05em; }
 
 /* ---------- ホーム ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -485,3 +485,4 @@ table.vt td.neg { color: var(--ng); }
 .back-link a { color: var(--muted); }
 .chip-actions { display: flex; gap: 8px; }
 .toggle { display: flex; align-items: center; gap: 6px; font-size: 0.92rem; cursor: pointer; }
+.nw { white-space: nowrap; }

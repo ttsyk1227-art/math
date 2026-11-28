@@ -38,12 +38,13 @@ const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></s
 const root = (m) => `<span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">${m}</span></span>`;
 function numPart(r) { // 符号をつけない分子の部分
   const a = Math.abs(r.p);
-  return r.m === 1 ? `${a}` : `${a === 1 ? '' : a}${root(r.m)}`;
+  // 2√3 の「2」と「√3」の間で改行しないようにまとめる
+  return r.m === 1 ? `${a}` : `<span class="nw">${a === 1 ? '' : a}${root(r.m)}</span>`;
 }
 function rhtml(r) {
   if (r.p === 0) return '0';
   const sign = r.p < 0 ? MINUS : '';
-  return sign + (r.q === 1 ? numPart(r) : frac(numPart(r), r.q));
+  return r.q === 1 ? `<span class="nw">${sign}${numPart(r)}</span>` : sign + frac(numPart(r), r.q);
 }
 // 分母が同じ2つの数の和 (n1 ± n2)/q を、1つの分数にまとめて書く
 function sumHtml(t1, t2) {
