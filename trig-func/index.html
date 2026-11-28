@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>三角関数ナビ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand">三角関数ナビ</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#guide" data-view="guide">公式</a>
+        <a href="#lab" data-view="lab">図・グラフ</a>
+        <a href="#drill" data-view="drill">ドリル</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ホーム -->
+    <section id="view-home" class="view">
+      <p class="back-link"><a href="../">← アプリ一覧へ</a></p>
+      <div class="hero">
+        <p class="eyebrow">数学Ⅱ ・ 三角関数</p>
+        <h1>三角関数ナビ</h1>
+        <p class="lead">弧度法と一般角、グラフ、加法定理、合成、方程式・不等式まで。「式の形」を見れば、使う公式が決まります。</p>
+      </div>
+      <h2 class="small-h">おすすめの順番</h2>
+      <ol class="steps">
+        <li><a href="#guide" class="step"><span class="step-no">1</span><span><strong>公式まとめ・見分け方</strong><small>式の形から使う公式を選ぶ表と、公式カード</small></span></a></li>
+        <li><a href="#lab" class="step"><span class="step-no">2</span><span><strong>図・グラフで確かめる</strong><small>単位円で一般角を、グラフで周期・平行移動・合成を確かめる</small></span></a></li>
+        <li><a href="#drill" class="step"><span class="step-no">3</span><span><strong>ドリル</strong><small>17パターンの問題がランダムに出る。π や √ もそのまま入力できる</small><span class="stat" id="stat-drill"></span></span></a></li>
+      </ol>
+      <p class="print-link"><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
+    </section>
+
+    <!-- 公式まとめ・見分け方 -->
+    <section id="view-guide" class="view" hidden>
+      <h2>公式まとめ・見分け方</h2>
+      <p class="sub">三角関数の問題は「式の形」で使う公式が決まります。</p>
+
+      <div class="flow">
+        <h3>式の形から、どの公式を使う？</h3>
+        <div class="table-wrap"><table class="which" id="which"></table></div>
+      </div>
+
+      <div class="fgrid">
+        <article class="fcard">
+          <h3>弧度法</h3>
+          <p class="formula">180° = π（ラジアン）</p>
+          <p>扇形（半径 r、中心角 θ）：</p>
+          <p class="formula">l = rθ　S = <span class="frac"><span>1</span><span>2</span></span>r²θ = <span class="frac"><span>1</span><span>2</span></span>rl</p>
+        </article>
+        <article class="fcard">
+          <h3>一般角と三角関数</h3>
+          <p>単位円で角 θ の点を (x, y) とすると</p>
+          <p class="formula">sinθ = y　cosθ = x　tanθ = <span class="frac"><span>y</span><span>x</span></span></p>
+          <p class="ex">θ + 2nπ は θ と同じ動径なので、三角関数の値も同じ。</p>
+        </article>
+        <article class="fcard">
+          <h3>いろいろな性質</h3>
+          <p class="formula">sin(−θ) = −sinθ　cos(−θ) = cosθ</p>
+          <p class="formula">sin(θ + π) = −sinθ　cos(θ + π) = −cosθ</p>
+          <p class="formula">sin(<span class="frac"><span>π</span><span>2</span></span> − θ) = cosθ　cos(<span class="frac"><span>π</span><span>2</span></span> − θ) = sinθ</p>
+          <p class="ex">迷ったら単位円をかいて、点がどこに移るかで確かめる。</p>
+        </article>
+        <article class="fcard">
+          <h3>グラフ</h3>
+          <p class="formula">y = sin kθ、cos kθ の周期は <span class="frac"><span>2π</span><span>k</span></span></p>
+          <p class="formula">y = tan kθ の周期は <span class="frac"><span>π</span><span>k</span></span></p>
+          <p>y = A sin k(θ − p) + c は、y = A sin kθ を θ 方向に p、y 方向に c 平行移動したもの。最大値 |A| + c、最小値 −|A| + c。</p>
+        </article>
+        <article class="fcard">
+          <h3>加法定理</h3>
+          <p class="formula">sin(α ± β) = sinα cosβ ± cosα sinβ</p>
+          <p class="formula">cos(α ± β) = cosα cosβ ∓ sinα sinβ</p>
+          <p class="formula">tan(α ± β) = <span class="frac"><span>tanα ± tanβ</span><span>1 ∓ tanα tanβ</span></span></p>
+        </article>
+        <article class="fcard">
+          <h3>2倍角・半角</h3>
+          <p class="formula">sin2θ = 2 sinθ cosθ</p>
+          <p class="formula">cos2θ = cos²θ − sin²θ = 1 − 2sin²θ = 2cos²θ − 1</p>
+          <p class="formula">sin²<span class="frac"><span>θ</span><span>2</span></span> = <span class="frac"><span>1 − cosθ</span><span>2</span></span>　cos²<span class="frac"><span>θ</span><span>2</span></span> = <span class="frac"><span>1 + cosθ</span><span>2</span></span></p>
+        </article>
+        <article class="fcard">
+          <h3>合成</h3>
+          <p class="formula">a sinθ + b cosθ = r sin(θ + α)</p>
+          <p class="formula">r = √(a² + b²)　cosα = <span class="frac"><span>a</span><span>r</span></span>、sinα = <span class="frac"><span>b</span><span>r</span></span></p>
+          <p class="ex">点 (a, b) を座標平面にとると、原点からの距離が r、x 軸からの角が α。</p>
+        </article>
+        <article class="fcard">
+          <h3>方程式・不等式</h3>
+          <p><b>sinθ = k</b>：単位円と直線 y = k の交点</p>
+          <p><b>cosθ = k</b>：単位円と直線 x = k の交点</p>
+          <p><b>tanθ = k</b>：原点と点 (1, k) を通る直線</p>
+          <p class="ex">不等式は、等号のときの角を境に範囲を読む。2θ の式は範囲も2倍にする。</p>
+        </article>
+      </div>
+
+      <div class="pitfalls">
+        <h3>まちがえやすいポイント</h3>
+        <ul id="pitfalls-list"></ul>
+      </div>
+    </section>
+
+    <!-- 図・グラフで確かめる -->
+    <section id="view-lab" class="view" hidden>
+      <h2>図・グラフで確かめる</h2>
+      <div class="chips lab-tabs" role="tablist" aria-label="表示">
+        <label class="chip"><input type="radio" name="lab-mode" value="circle" checked>単位円（一般角）</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="graph">グラフ（周期・平行移動）</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="comp">合成</label>
+      </div>
+
+      <div class="lab" id="lab-circle">
+        <svg id="unit-circle" viewBox="0 0 460 420" role="img" aria-label="単位円と一般角θ"></svg>
+        <div class="lab-ctrl">
+          <label for="theta">θ = <b id="theta-text"></b></label>
+          <input type="range" id="theta" min="-360" max="720" step="15" value="210">
+          <div class="chips" id="theta-chips"></div>
+          <div class="readout">
+            <div class="s"><b>sinθ（高さ）</b><span class="v" id="r-sin"></span><span class="d" id="d-sin"></span></div>
+            <div class="c"><b>cosθ（横の位置）</b><span class="v" id="r-cos"></span><span class="d" id="d-cos"></span></div>
+            <div class="t"><b>tanθ（傾き）</b><span class="v" id="r-tan"></span><span class="d" id="d-tan"></span></div>
+          </div>
+          <p class="lab-note" id="lab-note"></p>
+        </div>
+      </div>
+
+      <div class="lab" id="lab-graph" hidden>
+        <p class="eqn" id="graph-eqn"></p>
+        <svg id="graph" class="graph-svg" viewBox="0 0 460 260" role="img" aria-label="三角関数のグラフ"></svg>
+        <p class="facts" id="graph-facts"></p>
+        <div class="lab-ctrl">
+          <div class="chips" id="graph-fn">
+            <label class="chip"><input type="radio" name="graph-fn" value="sin" checked>sin</label>
+            <label class="chip"><input type="radio" name="graph-fn" value="cos">cos</label>
+          </div>
+          <div class="sliders">
+            <label>A（振幅）<input type="range" id="g-A" min="-3" max="3" step="0.5" value="2"></label>
+            <label>k（θ の係数）<input type="range" id="g-k" min="0.5" max="4" step="0.5" value="2"></label>
+            <label>p（θ 方向の移動）<input type="range" id="g-p" min="-180" max="180" step="15" value="30"></label>
+            <label>c（y 方向の移動）<input type="range" id="g-c" min="-2" max="2" step="0.5" value="0"></label>
+          </div>
+          <p class="lab-note">点線は y = sinθ（または cosθ）。k を大きくすると周期が短く、A を大きくすると山が高くなります。</p>
+        </div>
+      </div>
+
+      <div class="lab" id="lab-comp" hidden>
+        <p class="eqn" id="comp-eqn"></p>
+        <svg id="comp-graph" class="graph-svg" viewBox="0 0 460 260" role="img" aria-label="合成のグラフ"></svg>
+        <p class="facts" id="comp-facts"></p>
+        <div class="lab-ctrl">
+          <div class="chips" id="comp-presets"></div>
+          <div class="sliders">
+            <label>a（sinθ の係数）<input type="range" id="c-a" min="-3" max="3" step="0.25" value="1"></label>
+            <label>b（cosθ の係数）<input type="range" id="c-b" min="-3" max="3" step="0.25" value="1"></label>
+          </div>
+          <p class="lab-note">赤い点線が a sinθ、青い点線が b cosθ。その和（太い線）は、r sin(θ + α) の形の1つの波になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ドリル -->
+    <section id="view-drill" class="view" hidden>
+      <h2>ドリル</h2>
+      <p class="sub">問題は毎回ランダムに作られます。角度の答えはラジアンで、π を使って入力します（例：5π/6）。</p>
+      <div class="filters">
+        <div class="chips" id="drill-topics" role="group" aria-label="分野"></div>
+        <div class="chips" id="drill-level" role="radiogroup" aria-label="レベル">
+          <label class="chip"><input type="radio" name="drill-level" value="1" checked>基本</label>
+          <label class="chip"><input type="radio" name="drill-level" value="2">標準</label>
+          <label class="chip"><input type="radio" name="drill-level" value="all">ぜんぶ</label>
+        </div>
+      </div>
+      <div id="drill-trainer"></div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
