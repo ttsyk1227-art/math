@@ -507,3 +507,4 @@ table.vt td.neg { color: var(--ng); }
 .choice.wrong { border-color: var(--ng); background: var(--ng-soft); color: var(--ng); }
 .keypad { grid-template-columns: repeat(5, 1fr); }
 .nw { white-space: nowrap; }
+.lab .tan-pt { fill: var(--c-tan); }

@@ -95,7 +95,7 @@ $('#value-table').innerHTML = `
 (function createLab() {
   const svg = $('#unit-circle');
   const slider = $('#theta');
-  const O = [230, 230], U = 170;          // 原点の位置と、長さ1の大きさ
+  const O = [230, 240], U = 130;          // 原点の位置と、長さ1の大きさ
   const X = (x) => O[0] + x * U, Y = (y) => O[1] - y * U;
   const SPECIAL = [0, 30, 45, 60, 90, 120, 135, 150, 180];
   $('#theta-chips').innerHTML = SPECIAL.map((d) => `<button type="button" class="chip" data-d="${d}">${d}°</button>`).join('');
@@ -105,18 +105,22 @@ $('#value-table').innerHTML = `
     const tn = Math.abs(c) < 1e-9 ? null : s / c;
     const mirror = $('#show-mirror').checked;
     const arcR = 0.18, large = t > 180 ? 1 : 0;
-    const tanY = tn === null ? null : Math.max(-0.4, Math.min(1.25, tn));
+    // T(1, tanθ) は動径（鈍角ならその反対向きの延長）と直線 x = 1 の交点。
+    // 値を切り詰めると直線の向きが変わってしまうので、正しい値のまま描き、図の外は切り取る
+    const H = 470;
+    const tInView = tn !== null && Y(tn) > 8 && Y(tn) < H - 8;
     svg.innerHTML = `
-      <defs><clipPath id="clip"><rect x="0" y="0" width="460" height="300"/></clipPath></defs>
+      <defs><clipPath id="clip"><rect x="0" y="0" width="460" height="${H}"/></clipPath></defs>
       <line x1="20" y1="${Y(0)}" x2="440" y2="${Y(0)}" class="axis"/>
-      <line x1="${X(0)}" y1="${Y(1.25)}" x2="${X(0)}" y2="290" class="axis"/>
+      <line x1="${X(0)}" y1="${Y(1.25)}" x2="${X(0)}" y2="${H - 10}" class="axis"/>
       <text x="444" y="${Y(0) + 4}">x</text><text x="${X(0) + 6}" y="${Y(1.25) + 10}">y</text>
       <path d="M ${X(-1)} ${Y(0)} A ${U} ${U} 0 0 1 ${X(1)} ${Y(0)}" class="circle"/>
       <text x="${X(1) - 4}" y="${Y(0) + 18}">1</text><text x="${X(-1) - 14}" y="${Y(0) + 18}">−1</text><text x="${X(0) - 16}" y="${Y(0) + 18}">O</text>
       <g clip-path="url(#clip)">
-        ${tn !== null ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tanY)}" class="tanl" opacity="0.5"/>
-        <line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tanY)}" class="tanl"/>` : ''}
+        ${tn !== null ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tn)}" class="tanl" opacity="0.5"/>
+        <line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tn)}" class="tanl"/>` : ''}
       </g>
+      ${tInView && Math.abs(tn) > 1e-9 ? `<circle cx="${X(1)}" cy="${Y(tn)}" r="5" class="tan-pt"/><text x="${X(1) + 8}" y="${Y(tn) + 4}">T</text>` : ''}
       ${mirror ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(-c)}" y2="${Y(s)}" class="mirror"/>
         <line x1="${X(-c)}" y1="${Y(s)}" x2="${X(c)}" y2="${Y(s)}" class="mirror"/>
         <circle cx="${X(-c)}" cy="${Y(s)}" r="5" class="mirror-pt"/>
@@ -141,7 +145,8 @@ $('#value-table').innerHTML = `
       t === 0 || t === 180 ? '点 P が x 軸上にあるので、sinθ = 0。'
       : t === 90 ? '点 P が真上にあるので cosθ = 0。tanθ は（0 で割ることになるので）定義されません。'
       : t < 90 ? '鋭角では P は右上にあるので、sin・cos・tan はすべて正。'
-      : '鈍角では P は左上（x < 0）にあるので、cosθ と tanθ は負。sinθ は正のまま。';
+      : '鈍角では P は左上（x < 0）にあるので、cosθ と tanθ は負。sinθ は正のまま。tan は、動径 OP を O の反対側へのばした線と直線 x = 1 の交点で見ます。';
+    if (tn !== null && !tInView) $('#lab-note').textContent += `（tanθ ≈ ${tn.toFixed(2)} なので、点 T(1, tanθ) は図の${tn > 0 ? '上' : '下'}の外にあります）`;
     svg.setAttribute('aria-label', `単位円と角θ = ${t}°`);
   }
 

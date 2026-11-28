@@ -486,3 +486,4 @@ table.vt td.neg { color: var(--ng); }
 .chip-actions { display: flex; gap: 8px; }
 .toggle { display: flex; align-items: center; gap: 6px; font-size: 0.92rem; cursor: pointer; }
 .nw { white-space: nowrap; }
+.lab .tan-pt { fill: var(--c-tan); }
