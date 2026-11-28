@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>三角比ナビ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand">三角比ナビ</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#guide" data-view="guide">公式</a>
+        <a href="#lab" data-view="lab">図で確かめる</a>
+        <a href="#drill" data-view="drill">ドリル</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ホーム -->
+    <section id="view-home" class="view">
+      <p class="back-link"><a href="../">← アプリ一覧へ</a></p>
+      <div class="hero">
+        <p class="eyebrow">数学Ⅰ ・ 図形と計量</p>
+        <h1>三角比ナビ</h1>
+        <p class="lead">直角三角形の sin・cos・tan から、単位円での鈍角、正弦定理・余弦定理、三角形の面積まで。「何が分かっているか」で使う公式が決まります。</p>
+      </div>
+      <h2 class="small-h">おすすめの順番</h2>
+      <ol class="steps">
+        <li><a href="#guide" class="step"><span class="step-no">1</span><span><strong>公式まとめ・見分け方</strong><small>有名角の表、相互関係、正弦定理・余弦定理・面積と、どれを使うかの見分け方</small></span></a></li>
+        <li><a href="#lab" class="step"><span class="step-no">2</span><span><strong>図で確かめる</strong><small>角度を動かすと、単位円の上で sin・cos・tan がどう変わるかが見える</small></span></a></li>
+        <li><a href="#drill" class="step"><span class="step-no">3</span><span><strong>ドリル</strong><small>17パターンの問題がランダムに出る。√ や分数もそのまま入力できる</small><span class="stat" id="stat-drill"></span></span></a></li>
+      </ol>
+      <p class="print-link"><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
+    </section>
+
+    <!-- 公式まとめ・見分け方 -->
+    <section id="view-guide" class="view" hidden>
+      <h2>公式まとめ・見分け方</h2>
+      <p class="sub">三角形の問題は「何が分かっているか」で使う公式が決まります。</p>
+
+      <div class="flow">
+        <h3>三角形の問題で、どの公式を使う？</h3>
+        <div class="table-wrap"><table class="which" id="which"></table></div>
+      </div>
+
+      <div class="fgrid">
+        <article class="fcard">
+          <h3>三角比の定義（直角三角形）</h3>
+          <div id="def-fig"></div>
+          <p class="formula">sinA = <span class="frac"><span>a</span><span>c</span></span>　cosA = <span class="frac"><span>b</span><span>c</span></span>　tanA = <span class="frac"><span>a</span><span>b</span></span></p>
+          <p>角 A から見て、<b>向かいの辺</b> a、<b>となりの辺</b> b、<b>斜辺</b> c。</p>
+          <p class="ex">sin は「向かい÷斜辺」、cos は「となり÷斜辺」、tan は「向かい÷となり」。</p>
+        </article>
+        <article class="fcard">
+          <h3>相互関係</h3>
+          <p class="formula">tanθ = <span class="frac"><span>sinθ</span><span>cosθ</span></span></p>
+          <p class="formula">sin²θ + cos²θ = 1</p>
+          <p class="formula">1 + tan²θ = <span class="frac"><span>1</span><span>cos²θ</span></span></p>
+          <p class="ex">1つの三角比が分かれば、残りの2つが求められる。鈍角なら cosθ・tanθ は負。</p>
+        </article>
+        <article class="fcard">
+          <h3>0°〜180° の三角比（単位円）</h3>
+          <p>半径1の円の上で、角 θ の点の座標を (x, y) とすると</p>
+          <p class="formula">sinθ = y　cosθ = x　tanθ = <span class="frac"><span>y</span><span>x</span></span></p>
+          <p class="ex">鈍角（90° &lt; θ &lt; 180°）では x &lt; 0 なので、cosθ &lt; 0、tanθ &lt; 0。</p>
+        </article>
+        <article class="fcard">
+          <h3>90° − θ、180° − θ</h3>
+          <p class="formula">sin(90° − θ) = cosθ　cos(90° − θ) = sinθ</p>
+          <p class="formula">sin(180° − θ) = sinθ</p>
+          <p class="formula">cos(180° − θ) = −cosθ　tan(180° − θ) = −tanθ</p>
+        </article>
+        <article class="fcard">
+          <h3>正弦定理</h3>
+          <p class="formula"><span class="frac"><span>a</span><span>sinA</span></span> = <span class="frac"><span>b</span><span>sinB</span></span> = <span class="frac"><span>c</span><span>sinC</span></span> = 2R</p>
+          <p>R は外接円の半径。<b>向かい合う辺と角の組</b>が1つ分かっているときに使う。</p>
+        </article>
+        <article class="fcard">
+          <h3>余弦定理</h3>
+          <p class="formula">a² = b² + c² − 2bc cosA</p>
+          <p class="formula">cosA = <span class="frac"><span>b² + c² − a²</span><span>2bc</span></span></p>
+          <p><b>2辺とその間の角</b>から残りの辺、<b>3辺</b>から角を求めるときに使う。</p>
+        </article>
+        <article class="fcard">
+          <h3>三角形の面積</h3>
+          <p class="formula">S = <span class="frac"><span>1</span><span>2</span></span> bc sinA</p>
+          <p class="formula">S = √(s(s − a)(s − b)(s − c))　（s = <span class="frac"><span>a + b + c</span><span>2</span></span>）</p>
+          <p class="formula">S = <span class="frac"><span>1</span><span>2</span></span> r(a + b + c)</p>
+          <p class="ex">上から：2辺とその間の角／3辺（ヘロンの公式）／内接円の半径 r。</p>
+        </article>
+        <article class="fcard">
+          <h3>三角形の書き方の約束</h3>
+          <div id="notation-fig"></div>
+          <p>頂点 A・B・C の角をそのまま A・B・C、それぞれの<b>向かいの辺</b>を a・b・c と書く。</p>
+        </article>
+      </div>
+
+      <div class="guide-sec">
+        <h3>有名角の三角比</h3>
+        <div class="table-wrap"><table class="vt" id="value-table"></table></div>
+      </div>
+
+      <div class="pitfalls">
+        <h3>まちがえやすいポイント</h3>
+        <ul id="pitfalls-list"></ul>
+      </div>
+    </section>
+
+    <!-- 図で確かめる -->
+    <section id="view-lab" class="view" hidden>
+      <h2>図で確かめる</h2>
+      <p class="sub">角度を動かすと、単位円の点 P の座標が (cosθ, sinθ) になることが分かります。</p>
+      <div class="lab">
+        <svg id="unit-circle" viewBox="0 0 460 300" role="img" aria-label="単位円と角θ"></svg>
+        <div class="lab-ctrl">
+          <label for="theta">θ = <b id="theta-text">30°</b></label>
+          <input type="range" id="theta" min="0" max="180" step="1" value="30">
+          <div class="chips" id="theta-chips"></div>
+          <label class="toggle"><input type="checkbox" id="show-mirror"> 180° − θ の点も表示する</label>
+          <div class="readout">
+            <div class="s"><b>sinθ（高さ）</b><span class="v" id="r-sin"></span><span class="d" id="d-sin"></span></div>
+            <div class="c"><b>cosθ（横の位置）</b><span class="v" id="r-cos"></span><span class="d" id="d-cos"></span></div>
+            <div class="t"><b>tanθ（傾き）</b><span class="v" id="r-tan"></span><span class="d" id="d-tan"></span></div>
+          </div>
+          <p class="lab-note" id="lab-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ドリル -->
+    <section id="view-drill" class="view" hidden>
+      <h2>ドリル</h2>
+      <p class="sub">問題は毎回ランダムに作られます。答えたら、使う公式と解き方を確認しよう。</p>
+      <div class="filters">
+        <div class="chips" id="drill-topics" role="group" aria-label="分野"></div>
+        <div class="chips" id="drill-level" role="radiogroup" aria-label="レベル">
+          <label class="chip"><input type="radio" name="drill-level" value="1" checked>基本</label>
+          <label class="chip"><input type="radio" name="drill-level" value="2">標準</label>
+          <label class="chip"><input type="radio" name="drill-level" value="all">ぜんぶ</label>
+        </div>
+      </div>
+      <div id="drill-trainer"></div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
