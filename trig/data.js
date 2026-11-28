@@ -32,7 +32,8 @@ const rneg = (a) => R(-a.p, a.q, a.m);
 
 /* ---------- 表記（HTML） ---------- */
 const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
-const root = (m) => `<span class="rt">√<span>${m}</span></span>`;
+// √ の記号は図形（SVG）で描き、横線（中身の上の線）とぴったりつなげる
+const root = (m) => `<span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">${m}</span></span>`;
 const MINUS = '−';
 function rhtml(r) {
   if (r.p === 0) return '0';
@@ -341,9 +342,9 @@ const GENS = [
       q: `3辺の長さが a = ${a}、b = ${b}、c = ${c} の三角形の面積 S を求めよ。`,
       fig: triFig({ a: String(a), b: String(b), c: String(c) }),
       ans: { kind: 'num', r: h.S },
-      hint: '3辺が分かっている。ヘロンの公式 S = √(s(s−a)(s−b)(s−c))（s = (a+b+c)/2）が使える。',
+      hint: `3辺が分かっている。ヘロンの公式 S = ${root('s(s − a)(s − b)(s − c)')}（s = ${frac('a + b + c', 2)}）が使える。`,
       why: '3辺 → ヘロンの公式（または余弦定理で cos → sin → ½bc sinA）',
-      steps: [`s = ${frac('a + b + c', 2)} = ${rhtml(h.s)}`, `S = √(s(s − a)(s − b)(s − c)) = √(${rhtml(h.s)} × ${rhtml(h.sa)} × ${rhtml(h.sb)} × ${rhtml(h.sc)}) = ${rhtml(h.S)}`],
+      steps: [`s = ${frac('a + b + c', 2)} = ${rhtml(h.s)}`, `S = ${root('s(s − a)(s − b)(s − c)')} = ${root(`${rhtml(h.s)} × ${rhtml(h.sa)} × ${rhtml(h.sb)} × ${rhtml(h.sc)}`)} = ${rhtml(h.S)}`],
     };
   } },
   { id: 'S3', t: 'area', level: 2, title: '内接円の半径', make() {
