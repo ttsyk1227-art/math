@@ -39,8 +39,9 @@ function rhtml(r) {
   if (r.p === 0) return '0';
   const sign = r.p < 0 ? MINUS : '';
   const a = Math.abs(r.p);
-  const num = r.m === 1 ? `${a}` : `${a === 1 ? '' : a}${root(r.m)}`;
-  return sign + (r.q === 1 ? num : frac(num, r.q));
+  // 2√3 の「2」と「√3」の間や、符号のあとで改行しないようにまとめる
+  const num = r.m === 1 ? `${a}` : `<span class="nw">${a === 1 ? '' : a}${root(r.m)}</span>`;
+  return r.q === 1 ? `<span class="nw">${sign}${num}</span>` : sign + frac(num, r.q);
 }
 const deg = (d) => `${d}°`;
 

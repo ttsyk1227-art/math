@@ -50,9 +50,10 @@
 
     .nt, .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
     .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 1px 0.08em; }
-    .frac > span { padding: 0.05em 0.28em; }
-    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.14em; }
+    .frac > span { padding: 0.02em 0.28em; }
+    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.04em; }
     /* √：左に √ の記号（SVG）、右に上の線つきの中身。記号の右上の端が線の左端につながる */
+    .nw { white-space: nowrap; }
     .rt { display: inline-block; position: relative; padding-left: 0.62em; white-space: nowrap; line-height: 1.15; }
     .rt-in { display: inline-block; border-top: 0.075em solid currentColor; padding: 0.1em 0.08em 0 0.05em; line-height: 1.15; }
     .rt-sign { position: absolute; left: 0; top: 0; width: 0.66em; height: 100%; overflow: visible; }
@@ -219,7 +220,7 @@
     <ol class="answers" id="answers"></ol>
   </div>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=20261128"></script>
   <script>
     'use strict';
     // 確認テストは同じ問題を印刷できるように、乱数の種を URL（?seed=）で固定する
