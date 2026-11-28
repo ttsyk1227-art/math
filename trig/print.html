@@ -49,11 +49,14 @@
     h2 small { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
 
     .nt, .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
-    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2; }
-    .frac > span { padding: 0 3px; }
-    .frac > span:last-child { border-top: 1px solid currentColor; }
-    .rt { white-space: nowrap; }
-    .rt > span { border-top: 1px solid currentColor; padding: 0 1px; margin-left: 1px; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 1px 0.08em; }
+    .frac > span { padding: 0.05em 0.28em; }
+    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.14em; }
+    /* √：左に √ の記号（SVG）、右に上の線つきの中身。記号の右上の端が線の左端につながる */
+    .rt { display: inline-block; position: relative; padding-left: 0.62em; white-space: nowrap; line-height: 1.15; }
+    .rt-in { display: inline-block; border-top: 0.075em solid currentColor; padding: 0.1em 0.08em 0 0.05em; line-height: 1.15; }
+    .rt-sign { position: absolute; left: 0; top: 0; width: 0.66em; height: 100%; overflow: visible; }
+    .rt-sign path { fill: none; stroke: currentColor; stroke-width: 0.075em; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .box { border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; break-inside: avoid; }
@@ -180,7 +183,7 @@
         <div id="notation-fig"></div>
         <h3>三角形の面積</h3>
         <p class="f">S = <span class="frac"><span>1</span><span>2</span></span> bc sinA（2辺とその間の角）</p>
-        <p class="f">S = √(s(s − a)(s − b)(s − c))、s = <span class="frac"><span>a + b + c</span><span>2</span></span>（3辺）</p>
+        <p class="f">S = <span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">s(s − a)(s − b)(s − c)</span></span>、s = <span class="frac"><span>a + b + c</span><span>2</span></span>（3辺）</p>
         <p class="f">S = <span class="frac"><span>1</span><span>2</span></span> r(a + b + c)（内接円の半径 r）</p>
       </div>
     </div>

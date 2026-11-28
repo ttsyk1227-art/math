@@ -34,7 +34,8 @@ const rsqrt = (a) => R(1, a.q, a.p * a.q);                          // 正の有
 /* ---------- 表記（HTML） ---------- */
 const MINUS = '−';
 const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
-const root = (m) => `<span class="rt">√<span>${m}</span></span>`;
+// √ の記号は図形（SVG）で描き、横線（中身の上の線）とぴったりつなげる
+const root = (m) => `<span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">${m}</span></span>`;
 function numPart(r) { // 符号をつけない分子の部分
   const a = Math.abs(r.p);
   return r.m === 1 ? `${a}` : `${a === 1 ? '' : a}${root(r.m)}`;
@@ -131,7 +132,7 @@ const GENS = [
     const d = pick([15, 30, 45, 60, 72, 90, 108, 120, 135, 150, 210, 225, 240, 270, 300, 315, 330]);
     return {
       q: `${piText(d)} を度数法で表せ。`,
-      ans: numAns(d, `${d}°`), unit: '°',
+      ans: numAns(d, `${d}`), unit: '°',
       hint: 'π を 180° におきかえよう。',
       why: 'ラジアン → 度：π = 180°',
       steps: [`π = 180° なので、${piText(d)} = ${d}°`],
@@ -293,7 +294,7 @@ const GENS = [
       hint: ask === 'cos2θ' ? 'cos2θ = 1 − 2sin²θ なら、sinθ だけで計算できる。' : 'まず cosθ を求めよう（θ の範囲で符号に注意）。',
       why: '2θ の三角関数 → 2倍角の公式',
       steps: [
-        `cosθ = ${obtuse ? MINUS : ''}√(1 − sin²θ) = ${rhtml(c)}${obtuse ? '（π/2 < θ < π なので負）' : ''}`,
+        `cosθ = ${obtuse ? MINUS : ''}${root('1 − sin²θ')} = ${rhtml(c)}${obtuse ? '（π/2 < θ < π なので負）' : ''}`,
         ask === 'sin2θ' ? `sin2θ = 2 sinθ cosθ = 2 × ${rhtml(s)} × (${rhtml(c)}) = ${rhtml(r)}`
           : ask === 'cos2θ' ? `cos2θ = 1 − 2sin²θ = 1 − 2 × (${rhtml(s)})² = ${rhtml(r)}`
             : `tanθ = ${rhtml(t)}、tan2θ = ${frac('2tanθ', '1 − tan²θ')} = ${rhtml(r)}`,
@@ -326,7 +327,7 @@ const GENS = [
       q: `${p.expr} を r sin(θ + α) の形に表すとき、${askR ? 'r（r > 0）' : 'α（−π < α ≦ π）'} を求めよ。`,
       ans: askR ? rAns(p.r) : piAns(p.alpha),
       hint: '点 (a, b) =（sinθ の係数, cosθ の係数）を座標平面にとって、原点からの距離と角度を考えよう。',
-      why: 'a sinθ + b cosθ → 合成（r = √(a² + b²)、点 (a, b) の角が α）',
+      why: `a sinθ + b cosθ → 合成（r = ${root('a² + b²')}、点 (a, b) の角が α）`,
       steps: p.steps,
     };
   } },
@@ -434,7 +435,7 @@ function compSetup() {
   return {
     a, b, r, alpha, expr,
     steps: [
-      `r = √(a² + b²) = √((${rhtml(a)})² + (${rhtml(b)})²) = ${rhtml(r)}`,
+      `r = ${root('a² + b²')} = ${root(`(${rhtml(a)})² + (${rhtml(b)})²`)} = ${rhtml(r)}`,
       `cosα = ${frac('a', 'r')} = ${rhtml(rdiv(a, r))}、sinα = ${frac('b', 'r')} = ${rhtml(rdiv(b, r))} より α = ${piText(alpha)}`,
       `${expr} = ${rhtml(r)} sin(θ${plusAngle(alpha)})`,
     ],
