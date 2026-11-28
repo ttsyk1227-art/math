@@ -57,15 +57,21 @@ const trigText = (f, d) => (f === 'tan' && TAN_TEXT[d] ? TAN_TEXT[d] : TRIG[f][d
 
 /* ---------- 図 ---------- */
 // ∠C = 90° の直角三角形。A は左下、C は右下、B は右上。辺の長さの比に合わせて描く
-// names を渡すと、長さの代わりにその文字（a, b, c など）を書く
-function rightTriFig(a, b, c, names) {
+// names を渡すと、長さの代わりにその文字（a, b, c など）を書く。at（'A' か 'B'）を渡すと、その角に印を付ける
+function rightTriFig(a, b, c, names, at) {
   const W = 260, H = 170, pad = 30;
   const ratio = val(a) / val(b);
   let w = W - pad * 2 - 20, h = w * ratio;
   if (h > H - pad * 2) { h = H - pad * 2; w = h / ratio; }
   const Ax = pad, Ay = H - pad, Cx = pad + w, Cy = Ay, Bx = Cx, By = Ay - h;
-  return `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="∠C が直角の直角三角形ABC">
-    <polygon points="${Ax},${Ay} ${Cx},${Cy} ${Bx},${By}" class="tri"/>
+  // 角の印（扇形）：A は「右向き → B の向き」、B は「下向き → A の向き」の間
+  const wedge = (vx, vy, d1, d2, sweep) => { const r = 22;
+    return `<path d="M ${vx} ${vy} L ${vx + r * d1[0]} ${vy + r * d1[1]} A ${r} ${r} 0 0 ${sweep} ${vx + r * d2[0]} ${vy + r * d2[1]} Z" class="ang"/>`; };
+  const unit = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; };
+  const mark = at === 'A' ? wedge(Ax, Ay, [1, 0], unit(Bx - Ax, By - Ay), 0)
+    : at === 'B' ? wedge(Bx, By, [0, 1], unit(Ax - Bx, Ay - By), 1) : '';
+  return `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="∠C が直角の直角三角形ABC${at ? `（角${at}に印）` : ''}">
+    <polygon points="${Ax},${Ay} ${Cx},${Cy} ${Bx},${By}" class="tri"/>${mark}
     <polyline points="${Cx - 10},${Cy} ${Cx - 10},${Cy - 10} ${Cx},${Cy - 10}" class="mark"/>
     <text x="${Ax - 14}" y="${Ay + 16}">A</text><text x="${Cx + 6}" y="${Cy + 16}">C</text><text x="${Bx + 6}" y="${By - 4}">B</text>
     <text x="${Bx + 8}" y="${(By + Cy) / 2 + 5}" class="len">${names ? names[0] : plain(a)}</text>
@@ -73,6 +79,8 @@ function rightTriFig(a, b, c, names) {
     <text x="${(Ax + Bx) / 2 - 10}" y="${(Ay + By) / 2 - 8}" class="len" text-anchor="end">${names ? names[2] : plain(c)}</text>
   </svg>`;
 }
+// 分子・分母がどちらも整数で、約分もできない（これ以上直さなくてよい）分数か
+const simple = (x, y) => x.m === 1 && y.m === 1 && x.q === 1 && y.q === 1 && gcd(x.p, y.p) === 1;
 // SVG の中では HTML が使えないので、√ をそのまま書く
 function plain(r) {
   const sign = r.p < 0 ? MINUS : '';
@@ -148,11 +156,14 @@ const GENS = [
     const vals = { sin: [opp, c], cos: [adj, c], tan: [opp, adj] }[f];
     return {
       q: `∠C = 90° の直角三角形ABCで、BC = ${rhtml(a)}、CA = ${rhtml(b)}、AB = ${rhtml(c)} のとき、${f}${at} の値を求めよ。`,
-      fig: rightTriFig(a, b, c),
+      fig: rightTriFig(a, b, c, null, at),
       ans: { kind: 'num', r: ans },
       hint: `角${at}から見て「向かいの辺」「となりの辺」「斜辺」がどれかを確かめよう。`,
       why: '直角三角形の辺の長さが分かっている → 三角比の定義（向かいの辺・となりの辺・斜辺）',
-      steps: [`${f}${at} = ${def}`, `= ${frac(rhtml(vals[0]), rhtml(vals[1]))} = ${rhtml(ans)}`],
+      steps: [
+        `角${at}から見ると、向かいの辺は ${oppName}、となりの辺は ${adjName}、斜辺は AB`,
+        `${f}${at} = ${def} = ${frac(rhtml(vals[0]), rhtml(vals[1]))}${simple(vals[0], vals[1]) ? '' : ` = ${rhtml(ans)}`}`,
+      ],
     };
   } },
   { id: 'B2', t: 'basic', level: 1, title: '30°・45°・60° の三角比', make() {

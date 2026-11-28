@@ -429,6 +429,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 700; }
 .fig { display: block; width: 100%; max-width: 320px; height: auto; margin: 4px auto 10px; }
 .fig .tri { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
 .fig .mark { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.fig .ang { fill: var(--c-tan); fill-opacity: 0.35; stroke: var(--c-tan); stroke-width: 1.5; }
 .fig text { fill: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 700; }
 .fig text.len { font-weight: 400; font-size: 14px; fill: var(--accent); }
 .fig text.ask { font-weight: 700; fill: var(--ng); }
