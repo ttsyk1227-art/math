@@ -233,7 +233,7 @@ const drill = (function createDrill() {
     cur = { g, ...p };
     $('.tags', root).innerHTML = `<span class="tag">${TOPICS[g.t].name}</span><span class="tag lv">${g.level === 1 ? '基本' : '標準'}</span>`;
     $('.qtext', root).innerHTML = cur.q;
-    $('.figbox', root).innerHTML = cur.fig ? cur.fig + (cur.fig.includes('三角形ABC"') ? '<p class="fig-note">※ 図の形は正確ではありません</p>' : '') : '';
+    $('.figbox', root).innerHTML = cur.fig ? cur.fig + (cur.fig.includes('aria-label="三角形ABC"') ? '<p class="fig-note">※ 図の形は正確ではありません</p>' : '') : '';
     $('.unit', root).textContent = cur.unit || (cur.ans.kind === 'deg' ? '°' : '');
     input.placeholder = cur.ans.kind === 'deg' ? '例：30, 150' : '例：√3/2、2√6、−1/2';
     $('.hint', root).innerHTML = `<b>ヒント</b>${cur.hint}`;

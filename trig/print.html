@@ -69,6 +69,7 @@
     .fig { display: block; width: 100%; max-width: 62mm; height: auto; margin: 0 auto; }
     .fig .tri { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
     .fig .mark { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+    .fig .ang { fill: var(--c-tan); fill-opacity: 0.35; stroke: var(--c-tan); stroke-width: 1.5; }
     .fig text { fill: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 700; }
     .fig text.len { font-weight: 400; font-size: 14px; fill: var(--accent); }
     .fig text.ask { font-weight: 700; fill: var(--ng); }
@@ -220,7 +221,7 @@
     <ol class="answers" id="answers"></ol>
   </div>
 
-  <script src="data.js?v=20261128"></script>
+  <script src="data.js?v=20261128c"></script>
   <script>
     'use strict';
     // 確認テストは同じ問題を印刷できるように、乱数の種を URL（?seed=）で固定する
