@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角関数まとめ（プリント）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <style>
+    /* A4 縦のプリント。1〜2ページ目がまとめ、そのあと確認テストと解答 */
+    :root {
+      --ink: #1b2430;
+      --muted: #5d6b78;
+      --line: #b9c4cd;
+      --soft: #f2edf6;
+      --accent: #6d3f8f;
+      --warn: #b4441c;
+      --ng: #c0322b;
+      --accent-soft: #ece3f3;
+      --c-sin: #c2344a;
+      --c-cos: #2563b0;
+      --c-tan: #a86a00;
+      --font-body: "Zen Kaku Gothic New", "IPAGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    @page { size: A4; margin: 11mm 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 9pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet { max-width: 186mm; margin: 0 auto; padding: 8mm 0; }
+    @media screen { body { background: #e7ebee; } .sheet { background: #fff; padding: 12mm; margin: 12px auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); } }
+    @media print { .no-print { display: none !important; } .sheet { padding: 0; } }
+    .page-break { break-before: page; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2.5px solid var(--ink); padding-bottom: 4px; }
+    h1 { font-family: "Zen Maru Gothic", "IPAGothic", sans-serif; font-size: 16pt; margin: 0; line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 9pt; margin: 0 0 2px; }
+    .name { font-size: 9.5pt; white-space: nowrap; }
+    .name span { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 9mm; text-align: center; }
+    .name .n { min-width: 34mm; }
+    h2 { font-size: 11.5pt; margin: 10px 0 5px; padding-left: 7px; border-left: 4px solid var(--accent); line-height: 1.3; }
+    h2 small { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
+
+    .nt, .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2; }
+    .frac > span { padding: 0 3px; }
+    .frac > span:last-child { border-top: 1px solid currentColor; }
+    .rt { white-space: nowrap; }
+    .rt > span { border-top: 1px solid currentColor; padding: 0 1px; margin-left: 1px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .box { border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; break-inside: avoid; }
+    .box h3 { margin: 0 0 3px; font-size: 10pt; color: var(--accent); }
+    .box p { margin: 3px 0; }
+    .box .f { font-size: 10.5pt; }
+    .note { color: var(--muted); font-size: 8.3pt; }
+
+    .fig { display: block; width: 100%; max-width: 62mm; height: auto; margin: 0 auto; }
+    .fig .tri { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+    .fig .mark { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+    .fig text { fill: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 700; }
+    .fig text.len { font-weight: 400; font-size: 14px; fill: var(--accent); }
+    .fig text.ask { font-weight: 700; fill: var(--ng); }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: 3px 5px; }
+    th { background: var(--soft); }
+    table.vt th, table.vt td { text-align: center; }
+    table.vt td.neg { color: var(--ng); }
+    table.which th { text-align: left; width: 42%; }
+
+    .pitfalls { border: 1.5px solid var(--warn); border-radius: 6px; padding: 5px 10px; margin-top: 10px; }
+    .pitfalls h2 { border: 0; padding: 0; margin: 0 0 2px; color: var(--warn); }
+    .pitfalls ul { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 16px; font-size: 8.6pt; }
+    .pitfalls li { break-inside: avoid; }
+
+    /* 確認テスト */
+    .test { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; }
+    .test > li { counter-increment: q; border-bottom: 1px dashed var(--line); padding: 5px 0 5px 2.4em; position: relative; display: grid; grid-template-columns: 1fr 34mm; gap: 8px; align-items: end; break-inside: avoid; min-height: 16mm; }
+    .test > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; top: 5px; font-weight: 700; }
+    .test .q { align-self: start; }
+    .test .q .fig { max-width: 44mm; margin: 2px 0 0; }
+    .test .tag { color: var(--muted); font-size: 7.8pt; }
+    .test .ansbox { border: 1px solid var(--ink); height: 12mm; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 3px; font-size: 8pt; color: var(--muted); }
+    .answers { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; columns: 2; column-gap: 7mm; }
+    .answers > li { counter-increment: q; padding: 4px 0 4px 2.4em; position: relative; border-bottom: 1px dashed var(--line); break-inside: avoid; font-size: 8.6pt; }
+    .answers > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+    .answers .a { font-weight: 700; color: var(--accent); margin-right: 6px; }
+    .answers .m { font-weight: 700; }
+    .answers ol { margin: 2px 0 0; padding-left: 1.4em; }
+    .test .opts { list-style: none; padding: 0; margin: 3px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 8.6pt; }
+    .test .opts li::before { content: attr(data-l) " "; font-weight: 700; }
+
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #1b2430; }
+    .toolbar button, .toolbar a { font: inherit; font-size: 10.5pt; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 0; background: #fff; color: #1b2430; cursor: pointer; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" onclick="window.print()">印刷する</button>
+    <button type="button" id="reroll">確認テストの問題を作り直す</button>
+    <button type="button" id="order-toggle"></button>
+    <a href="./">練習アプリへ</a>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <div>
+        <p class="sub">数学Ⅱ ・ 三角関数</p>
+        <h1>三角関数まとめ ①　公式</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+
+    <h2>弧度法と一般角</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>弧度法</h3>
+        <p class="f">180° = π（ラジアン）</p>
+        <p>扇形（半径 r、中心角 θ）の弧の長さと面積</p>
+        <p class="f">l = rθ　S = <span class="frac"><span>1</span><span>2</span></span>r²θ = <span class="frac"><span>1</span><span>2</span></span>rl</p>
+        <p class="note">θ はラジアンで使う。</p>
+      </div>
+      <div class="box">
+        <h3>一般角と三角関数（単位円）</h3>
+        <p class="f">sinθ = y　cosθ = x　tanθ = <span class="frac"><span>y</span><span>x</span></span></p>
+        <p>θ + 2nπ は θ と同じ動径 → 値も同じ。</p>
+        <p class="note">符号：第1象限 すべて正、第2象限 sin だけ正、第3象限 tan だけ正、第4象限 cos だけ正。</p>
+      </div>
+    </div>
+
+    <h2>性質とグラフ</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>いろいろな性質</h3>
+        <p class="f">sin(−θ) = −sinθ　cos(−θ) = cosθ　tan(−θ) = −tanθ</p>
+        <p class="f">sin(θ + π) = −sinθ　cos(θ + π) = −cosθ　tan(θ + π) = tanθ</p>
+        <p class="f">sin(<span class="frac"><span>π</span><span>2</span></span> − θ) = cosθ　cos(<span class="frac"><span>π</span><span>2</span></span> − θ) = sinθ</p>
+      </div>
+      <div class="box">
+        <h3>グラフ</h3>
+        <p>y = sin kθ、cos kθ の周期は <span class="frac"><span>2π</span><span>k</span></span>、y = tan kθ の周期は <span class="frac"><span>π</span><span>k</span></span></p>
+        <p>y = A sin k(θ − p) + c は、y = A sin kθ を θ 方向に p、y 方向に c 平行移動。最大値 |A| + c、最小値 −|A| + c。</p>
+      </div>
+    </div>
+
+    <h2>加法定理と、そこから出てくる公式</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>加法定理</h3>
+        <p class="f">sin(α ± β) = sinα cosβ ± cosα sinβ</p>
+        <p class="f">cos(α ± β) = cosα cosβ ∓ sinα sinβ</p>
+        <p class="f">tan(α ± β) = <span class="frac"><span>tanα ± tanβ</span><span>1 ∓ tanα tanβ</span></span></p>
+      </div>
+      <div class="box">
+        <h3>2倍角・半角</h3>
+        <p class="f">sin2θ = 2 sinθ cosθ</p>
+        <p class="f">cos2θ = cos²θ − sin²θ = 1 − 2sin²θ = 2cos²θ − 1</p>
+        <p class="f">sin²<span class="frac"><span>θ</span><span>2</span></span> = <span class="frac"><span>1 − cosθ</span><span>2</span></span>　cos²<span class="frac"><span>θ</span><span>2</span></span> = <span class="frac"><span>1 + cosθ</span><span>2</span></span></p>
+      </div>
+    </div>
+    <div class="box" style="margin-top:6px">
+      <h3>合成</h3>
+      <p class="f">a sinθ + b cosθ = r sin(θ + α)　（r = √(a² + b²)、cosα = <span class="frac"><span>a</span><span>r</span></span>、sinα = <span class="frac"><span>b</span><span>r</span></span>）</p>
+      <p class="note">点 (a, b) を座標平面にとると、原点からの距離が r、x 軸の正の向きからの角が α。最大値 r、最小値 −r。</p>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅱ ・ 三角関数</p>
+        <h1>三角関数まとめ ②　見分け方</h1>
+      </div>
+    </header>
+
+    <h2>式の形から、どの公式を使う？</h2>
+    <table class="which" id="which"></table>
+
+    <h2>方程式・不等式の解き方</h2>
+    <div class="grid2">
+      <div class="box">
+        <p><b>sinθ = k</b>：単位円と直線 y = k の交点</p>
+        <p><b>cosθ = k</b>：単位円と直線 x = k の交点</p>
+        <p><b>tanθ = k</b>：原点と点 (1, k) を通る直線と単位円の交点</p>
+        <p class="note">0 ≦ θ < 2π では、sinθ = k や cosθ = k の解はふつう2つ。</p>
+      </div>
+      <div class="box">
+        <p><b>不等式</b>：等号のときの角を境に、単位円で範囲を読む（等号を含むかに注意）。</p>
+        <p><b>2θ の式</b>：2θ = t とおき、0 ≦ t < 4π の範囲で解いてから2で割る。</p>
+        <p><b>sin²θ と sinθ</b>：sinθ = t と置き換えて2次方程式（−1 ≦ t ≦ 1）。</p>
+      </div>
+    </div>
+
+    <div class="pitfalls">
+      <h2>まちがえやすいポイント</h2>
+      <ul id="pitfalls"></ul>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅱ ・ 三角関数</p>
+        <h1>確認テスト</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+    <p class="sub" style="margin-top:6px">使う公式を決めてから計算しよう。角はラジアン（π を使う）で答えること。（<span id="test-order"></span>・全<span id="test-count"></span>問）</p>
+    <ol class="test" id="test"></ol>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅱ ・ 三角関数</p>
+        <h1>確認テスト 解答</h1>
+      </div>
+    </header>
+    <ol class="answers" id="answers"></ol>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    'use strict';
+    // 確認テストは同じ問題を印刷できるように、乱数の種を URL（?seed=）で固定する
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const params = new URLSearchParams(location.search);
+    const seed = Number(params.get('seed')) || 2026;
+    Math.random = mulberry32(seed);
+
+    document.getElementById('which').innerHTML = `<tr><th>式の形・聞かれていること</th><th>使う公式・考え方</th></tr>${WHICH.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}`;
+    document.getElementById('pitfalls').innerHTML = PITFALLS.map((p) => `<li>${p}</li>`).join('');
+
+    // 確認テスト：すべての問題パターンから1問ずつ。?order=random のときは順番を並べかえ、分野名を出さない
+    // （問題を全部作ってから並べかえるので、同じ seed ならどちらの順番でも同じ問題になる）
+    const randomOrder = params.get('order') === 'random';
+    const test = GENS.map((g) => ({ g, ...g.make() }));
+    if (randomOrder) {
+      for (let i = test.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [test[i], test[j]] = [test[j], test[i]]; }
+    }
+    const LETTERS = ['ア', 'イ', 'ウ', 'エ'];
+    const answerText = (t) => (t.ans.kind === 'choice' ? `${LETTERS[t.ans.correct]}（${t.ans.html}）` : `${t.ans.kind === 'list' ? 'θ = ' : ''}${t.ans.html}${t.unit || ''}`);
+    document.getElementById('test-count').textContent = test.length;
+    document.getElementById('test-order').textContent = randomOrder ? '順番はランダム' : '分野ごとの順番';
+    document.getElementById('test').innerHTML = test.map((t) => `
+      <li><span class="q">${t.q}${randomOrder ? '' : ` <span class="tag">［${TOPICS[t.g.t].name}］</span>`}
+        ${t.ans.kind === 'choice' ? `<ul class="opts">${t.ans.options.map((o, i) => `<li data-l="${LETTERS[i]}">${o}</li>`).join('')}</ul>` : ''}</span>
+        <span class="ansbox">${t.unit || ''}</span></li>`).join('');
+    document.getElementById('answers').innerHTML = test.map((t) => `
+      <li><span class="a">${answerText(t)}</span><span class="m">${t.g.title}</span>（${t.g.id}）
+        <ol>${t.steps.map((s) => `<li>${s}</li>`).join('')}</ol></li>`).join('');
+
+    const orderToggle = document.getElementById('order-toggle');
+    orderToggle.textContent = randomOrder ? '問題を分野ごとの順番に戻す' : '問題の順番をランダムにする';
+    orderToggle.addEventListener('click', () => {
+      if (randomOrder) params.delete('order'); else params.set('order', 'random');
+      location.search = params.toString();
+    });
+    document.getElementById('reroll').addEventListener('click', () => {
+      params.set('seed', String(Math.floor(Date.now() % 100000)));
+      location.search = params.toString();
+    });
+  </script>
+</body>
+</html>
