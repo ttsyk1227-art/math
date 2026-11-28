@@ -95,7 +95,7 @@ document.querySelectorAll('input[name="lab-mode"]').forEach((el) => el.addEventL
 (function createCircle() {
   const svg = $('#unit-circle');
   const slider = $('#theta');
-  const O = [230, 210], U = 150;
+  const O = [230, 210], U = 118;
   const X = (x) => O[0] + x * U, Y = (y) => O[1] - y * U;
   const CHIPS = [-60, 0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 390];
   $('#theta-chips').innerHTML = CHIPS.map((d) => `<button type="button" class="chip" data-d="${d}">${piPlain(d)}</button>`).join('');
@@ -104,16 +104,21 @@ document.querySelectorAll('input[name="lab-mode"]').forEach((el) => el.addEventL
     const r = radOf(d), c = Math.cos(r), s = Math.sin(r);
     const base = mod360(d);
     const tn = Math.abs(c) < 1e-9 ? null : s / c;
-    const tanY = tn === null ? null : Math.max(-1.35, Math.min(1.35, tn));
+    // T(1, tanθ) は値を切り詰めずに描き、図の外は切り取る（切り詰めると線の向きが変わる）
+    const tInView = tn !== null && Y(tn) > 8 && Y(tn) < 432;
     const ar = 0.22, br = radOf(base);
     const arc = base === 0 ? '' : `<path d="M ${X(ar)} ${Y(0)} A ${ar * U} ${ar * U} 0 ${base > 180 ? 1 : 0} 0 ${X(ar * Math.cos(br))} ${Y(ar * Math.sin(br))}" class="arc"/>`;
     svg.innerHTML = `
       <line x1="30" y1="${Y(0)}" x2="430" y2="${Y(0)}" class="axis"/>
-      <line x1="${X(0)}" y1="${Y(1.3)}" x2="${X(0)}" y2="${Y(-1.3)}" class="axis"/>
-      <text x="434" y="${Y(0) + 4}">x</text><text x="${X(0) + 6}" y="${Y(1.3) + 10}">y</text>
+      <line x1="${X(0)}" y1="${Y(1.7)}" x2="${X(0)}" y2="${Y(-1.85)}" class="axis"/>
+      <text x="434" y="${Y(0) + 4}">x</text><text x="${X(0) + 6}" y="${Y(1.7) + 10}">y</text>
       <circle cx="${X(0)}" cy="${Y(0)}" r="${U}" class="circle"/>
       <text x="${X(1) + 4}" y="${Y(0) + 16}">1</text><text x="${X(-1) - 18}" y="${Y(0) + 16}">−1</text>
-      ${tn !== null ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tanY)}" class="tanl" opacity="0.5"/><line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tanY)}" class="tanl"/>` : ''}
+      <defs><clipPath id="uc-clip"><rect x="0" y="0" width="460" height="440"/></clipPath></defs>
+      <g clip-path="url(#uc-clip)">
+        ${tn !== null ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tn)}" class="tanl" opacity="0.5"/><line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(tn)}" class="tanl"/>` : ''}
+      </g>
+      ${tInView && Math.abs(tn) > 1e-9 ? `<circle cx="${X(1)}" cy="${Y(tn)}" r="5" class="tan-pt"/><text x="${X(1) + 8}" y="${Y(tn) + 4}">T</text>` : ''}
       <line x1="${X(0)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(0)}" class="cosl"/>
       <line x1="${X(c)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(s)}" class="sinl"/>
       <line x1="${X(0)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(s)}" class="radius"/>
@@ -134,7 +139,8 @@ document.querySelectorAll('input[name="lab-mode"]').forEach((el) => el.addEventL
       : base < 180 ? '第2象限：sin だけが正（cos・tan は負）。'
       : base < 270 ? '第3象限：tan だけが正（sin・cos は負）。'
       : '第4象限：cos だけが正（sin・tan は負）。';
-    $('#lab-note').textContent = (n !== 0 ? `θ は ${piPlain(base)} と同じ動径なので、三角関数の値も同じ。` : '') + q;
+    $('#lab-note').textContent = (n !== 0 ? `θ は ${piPlain(base)} と同じ動径なので、三角関数の値も同じ。` : '') + q
+      + (tn !== null && !tInView ? `（tanθ ≈ ${tn.toFixed(2)} なので、点 T(1, tanθ) は図の${tn > 0 ? '上' : '下'}の外にあります）` : '');
   }
   const set = (d) => { slider.value = d; draw(d); };
   slider.addEventListener('input', () => draw(Number(slider.value)));
