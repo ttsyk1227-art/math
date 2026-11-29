@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有名角の三角形（発展資料）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <style>
+    /* A4 縦の資料。1ページ目が辺の比の一覧、2ページ目が導き方と値の表、3〜4ページ目が練習問題と解答 */
+    :root {
+      --ink: #1b2430;
+      --muted: #5d6b78;
+      --line: #b9c4cd;
+      --soft: #edf4ee;
+      --accent: #2f6b3a;
+      --accent-soft: #e3efe5;
+      --warn: #b4441c;
+      --aux: #c2344a;
+      --font-body: "Zen Kaku Gothic New", "IPAGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    @page { size: A4; margin: 11mm 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 9pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet { max-width: 186mm; margin: 0 auto; padding: 8mm 0; }
+    @media screen { body { background: #e7ebee; } .sheet { background: #fff; padding: 12mm; margin: 12px auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); } }
+    @media screen and (max-width: 700px) { .sheet { padding: 16px; } .cards { grid-template-columns: 1fr 1fr !important; } .derive { grid-template-columns: 1fr !important; } }
+    @media print { .no-print { display: none !important; } .sheet { padding: 0; } }
+    .page-break { break-before: page; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2.5px solid var(--ink); padding-bottom: 4px; }
+    h1 { font-family: "Zen Maru Gothic", "IPAGothic", sans-serif; font-size: 16pt; margin: 0; line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 9pt; margin: 0 0 2px; }
+    .name { font-size: 9.5pt; white-space: nowrap; }
+    .name span { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 9mm; text-align: center; }
+    .name .n { min-width: 34mm; }
+    h2 { font-size: 11.5pt; margin: 10px 0 5px; padding-left: 7px; border-left: 4px solid var(--accent); line-height: 1.3; }
+    h2 small { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
+    .lead { margin: 6px 0 0; }
+
+    .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 1px 0.08em; }
+    .frac > span { padding: 0.02em 0.28em; }
+    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.04em; }
+    .nw { white-space: nowrap; }
+    .rt { display: inline-block; position: relative; padding-left: 0.62em; white-space: nowrap; line-height: 1.15; }
+    .rt-in { display: inline-block; border-top: 0.075em solid currentColor; padding: 0.1em 0.08em 0 0.05em; line-height: 1.15; }
+    .rt-sign { position: absolute; left: 0; top: 0; width: 0.66em; height: 100%; overflow: visible; }
+    .rt-sign path { fill: none; stroke: currentColor; stroke-width: 0.075em; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+
+    /* 三角形のカード */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .card { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px 6px; break-inside: avoid; }
+    .card h3 { margin: 0; font-size: 9.5pt; display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    .card h3 .kind { font-size: 7.5pt; font-weight: 400; color: var(--muted); }
+    .card .ratio { margin: 2px 0 0; text-align: center; font-weight: 700; color: var(--accent); }
+    .card .tip { margin: 2px 0 0; font-size: 7.8pt; color: var(--muted); }
+    .card.adv h3 { color: var(--warn); }
+
+    svg.tri { display: block; width: 100%; height: auto; }
+    svg.tri .body { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+    svg.tri .rmark { fill: none; stroke: var(--ink); stroke-width: 1; }
+    svg.tri .aux { stroke: var(--aux); stroke-width: 1.4; stroke-dasharray: 5 3; fill: none; }
+    svg.tri .ang { font-size: 11px; fill: var(--ink); font-weight: 700; }
+    svg.tri .side { font-size: 11.5px; fill: var(--accent); font-weight: 700; }
+    svg.tri .side.aux-t { fill: var(--aux); }
+    svg.tri .pt { font-size: 11px; fill: var(--muted); }
+
+    /* 導き方 */
+    .derive { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .box { border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; break-inside: avoid; }
+    .box h3 { margin: 0 0 2px; font-size: 10pt; color: var(--accent); }
+    .box .fig { max-width: 54mm; margin: 0 auto; }
+    .box ol { margin: 2px 0 0; padding-left: 1.3em; }
+    .box li { margin: 1px 0; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: 3px 5px; text-align: center; vertical-align: middle; }
+    th { background: var(--soft); }
+    .note { color: var(--muted); font-size: 8.2pt; margin: 4px 0 0; }
+    .vt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    @media screen and (max-width: 700px) { .vt2 { grid-template-columns: 1fr; } }
+
+    /* 練習問題 */
+    .test { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; }
+    .test > li { counter-increment: q; border-bottom: 1px dashed var(--line); padding: 6px 0 6px 2.4em; position: relative; display: grid; grid-template-columns: 1fr 40mm; gap: 8px; align-items: end; break-inside: avoid; min-height: 24mm; }
+    .test > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; top: 6px; font-weight: 700; }
+    .test .q { align-self: start; }
+    .test .q .fig { max-width: 58mm; margin-top: 2px; }
+    .test .ansbox { border: 1px solid var(--ink); height: 13mm; }
+    .answers { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; }
+    .answers > li { counter-increment: q; padding: 5px 0 5px 2.4em; position: relative; border-bottom: 1px dashed var(--line); break-inside: avoid; }
+    .answers > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+    .answers .a { font-weight: 700; color: var(--accent); }
+
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #1b2430; }
+    .toolbar button, .toolbar a { font: inherit; font-size: 10.5pt; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 0; background: #fff; color: #1b2430; cursor: pointer; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" onclick="window.print()">印刷する</button>
+    <a href="./#guide">三角比ナビへ</a>
+  </div>
+
+  <!-- 1ページ目：辺の比の一覧 -->
+  <div class="sheet">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ 図形と計量（発展）</p>
+        <h1>有名角の三角形と辺の比</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+    <p class="lead">図は辺の比どおりに描いてあります。辺の比は、角の<b>向かいの辺</b>どうしの比です（正弦定理 a : b : c = sinA : sinB : sinC）。<b style="color:var(--warn)">オレンジの見出し</b>は発展の三角形です。</p>
+    <h2>基本の三角形</h2>
+    <div class="cards" id="basic-cards"></div>
+    <h2>発展の三角形<small>15°・75°、36°・72°・108°、22.5° など</small></h2>
+    <div class="cards" id="adv-cards"></div>
+  </div>
+
+  <!-- 2ページ目：導き方と値の表 -->
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ 図形と計量（発展）</p>
+        <h1>辺の比の導き方と、三角比の値</h1>
+      </div>
+    </header>
+    <h2>補助線を引いて、知っている三角形をつくる<small>赤い点線が補助線</small></h2>
+    <div class="derive" id="derive"></div>
+
+    <h2>発展の角の三角比</h2>
+    <div class="vt2"><table id="value-table"></table><table id="value-table2"></table></div>
+    <p class="note">15°・75° は加法定理（45° ± 30°）、22.5° は半角の公式でも求められます。18°・36°・54°・72° は、頂角 36° の二等辺三角形（黄金三角形）から求められます。</p>
+  </div>
+
+  <!-- 3ページ目：練習問題 -->
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ 図形と計量（発展）</p>
+        <h1>練習問題</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+    <p class="sub" style="margin-top:6px">補助線を引いて、辺の比が分かる三角形をつくろう。答えの分母に √ が残ったら有理化すること。</p>
+    <ol class="test" id="test"></ol>
+  </div>
+
+  <!-- 4ページ目：解答 -->
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ 図形と計量（発展）</p>
+        <h1>練習問題 解答</h1>
+      </div>
+    </header>
+    <ol class="answers" id="answers"></ol>
+  </div>
+
+  <script>
+    'use strict';
+    /* ---------- 表記 ---------- */
+    const SIGN = '<svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg>';
+    const rt = (m) => `<span class="rt">${SIGN}<span class="rt-in">${m}</span></span>`;
+    const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+    const nw = (s) => `<span class="nw">${s}</span>`;
+    const D = Math.PI / 180;
+
+    /* ---------- 図：三角形を辺の比どおりに描く ----------
+       L・R は底辺の左右の角、頂点の角は 180 − L − R。side は { base, left, right } の辺のラベル
+       （left は左の辺 = 角 R の向かい、right は右の辺 = 角 L の向かい、base は頂点の向かい） */
+    function triangle({ L, R, side, ang = {}, out = [], W = 200, H = 120 }) {
+      const T = 180 - L - R;
+      const t = Math.sin(R * D) / Math.sin((L + R) * D);
+      const P = { L: [0, 0], R: [1, 0], T: [t * Math.cos(L * D), t * Math.sin(L * D)] };
+      return figure(P, { polys: [['L', 'R', 'T']], right: [L === 90 && 'L', R === 90 && 'R', T === 90 && 'T'].filter(Boolean),
+        angles: { L: ang.L ?? `${L}°`, R: ang.R ?? `${R}°`, T: ang.T ?? `${T}°` }, out, sides: [['L', 'R', side.base], ['L', 'T', side.left], ['R', 'T', side.right]], W, H });
+    }
+
+    // 一般の図：P は点の座標（数学の向き）、polys は多角形、aux は補助線、sides は [点, 点, ラベル, 補助線か]
+    function figure(P, { polys = [], aux = [], right = [], angles = {}, out = [], sides = [], names = {}, W = 200, H = 120 }) {
+      const xs = Object.values(P).map((p) => p[0]), ys = Object.values(P).map((p) => p[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const pad = 26, s = Math.min((W - 2 * pad) / (maxX - minX || 1), (H - 2 * pad) / (maxY - minY || 1));
+      const ox = (W - s * (maxX - minX)) / 2, oy = (H - s * (maxY - minY)) / 2;
+      const X = (p) => ox + (p[0] - minX) * s, Y = (p) => H - (oy + (p[1] - minY) * s);
+      const xy = (k) => `${X(P[k]).toFixed(1)},${Y(P[k]).toFixed(1)}`;
+      const cx = xs.reduce((a, b) => a + b, 0) / xs.length, cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+      let html = polys.map((poly) => `<polygon points="${poly.map(xy).join(' ')}" class="body"/>`).join('');
+      html += aux.map(([a, b]) => `<line x1="${X(P[a])}" y1="${Y(P[a])}" x2="${X(P[b])}" y2="${Y(P[b])}" class="aux"/>`).join('');
+      // 直角の印：その点からのびる2辺の向きに、小さな四角をかく
+      for (const k of right) {
+        const nb = neighbors(k, polys);
+        const u = nb.map((n) => { const dx = X(P[n]) - X(P[k]), dy = Y(P[n]) - Y(P[k]), l = Math.hypot(dx, dy); return [dx / l * 9, dy / l * 9]; });
+        const [x0, y0] = [X(P[k]), Y(P[k])];
+        html += `<polyline points="${x0 + u[0][0]},${y0 + u[0][1]} ${x0 + u[0][0] + u[1][0]},${y0 + u[0][1] + u[1][1]} ${x0 + u[1][0]},${y0 + u[1][1]}" class="rmark"/>`;
+      }
+      // 角の大きさ：その点から、三角形の内側（となりの2点の中ほど）に向かって少し入った所に書く
+      for (const [k, text] of Object.entries(angles)) {
+        if (!text || right.includes(k) && text.endsWith('90°')) continue;
+        const nb = neighbors(k, polys);
+        const mx = nb.reduce((a, n) => a + X(P[n]), 0) / nb.length, my = nb.reduce((a, n) => a + Y(P[n]), 0) / nb.length;
+        const dx = mx - X(P[k]), dy = my - Y(P[k]), l = Math.hypot(dx, dy);
+        if (out.includes(k)) { // 外側：内側と反対の向きに、少し離して書く
+          html += `<text x="${X(P[k]) - dx / l * 10}" y="${Y(P[k]) - dy / l * 10 + 4}" class="ang" text-anchor="${dx > 0 ? 'end' : 'start'}">${text}</text>`;
+          continue;
+        }
+        const d = Math.min(24, l * 0.45);
+        html += `<text x="${X(P[k]) + dx / l * d}" y="${Y(P[k]) + dy / l * d + 4}" class="ang" text-anchor="middle">${text}</text>`;
+      }
+      // 辺の長さ：辺の中点から、図の中心と反対側に少し離して書く
+      for (const [a, b, text, isAux] of sides) {
+        if (!text) continue;
+        const mx = (X(P[a]) + X(P[b])) / 2, my = (Y(P[a]) + Y(P[b])) / 2;
+        let nx = -(Y(P[b]) - Y(P[a])), ny = X(P[b]) - X(P[a]); const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+        const ccx = ox + (cx - minX) * s, ccy = H - (oy + (cy - minY) * s);
+        if ((mx - ccx) * nx + (my - ccy) * ny < 0) { nx = -nx; ny = -ny; }
+        const anchor = nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle';
+        html += `<text x="${mx + nx * 7}" y="${my + ny * 7 + (ny > 0.3 ? 9 : ny < -0.3 ? -2 : 4)}" class="side${isAux ? ' aux-t' : ''}" text-anchor="${anchor}">${text}</text>`;
+      }
+      for (const [k, text] of Object.entries(names)) {
+        const dx = X(P[k]) - (ox + (cx - minX) * s), dy = Y(P[k]) - (H - (oy + (cy - minY) * s)), l = Math.hypot(dx, dy) || 1;
+        html += `<text x="${X(P[k]) + dx / l * 11}" y="${Y(P[k]) + dy / l * 11 + 4}" class="pt" text-anchor="middle">${text}</text>`;
+      }
+      return `<svg class="tri" viewBox="0 0 ${W} ${H}" role="img">${html}</svg>`;
+    }
+    function neighbors(k, polys) {
+      const set = new Set();
+      for (const poly of polys) { const i = poly.indexOf(k); if (i >= 0) { set.add(poly[(i + 1) % poly.length]); set.add(poly[(i + poly.length - 1) % poly.length]); } }
+      return [...set];
+    }
+
+    /* ---------- 1ページ目：三角形の一覧（辺の比は計算で確かめたもの） ---------- */
+    const BASIC = [
+      { title: '30°・60°・90°', kind: '直角三角形', L: 30, R: 90, side: { base: '√3', left: '2', right: '1' }, ratio: '1 : 2 : √3', tip: '正三角形を半分に切った形' },
+      { title: '45°・45°・90°', kind: '直角二等辺三角形', L: 45, R: 90, side: { base: '1', left: '√2', right: '1' }, ratio: '1 : 1 : √2', tip: '正方形を対角線で切った形' },
+      { title: '30°・30°・120°', kind: '二等辺三角形', L: 30, R: 30, side: { base: '√3', left: '1', right: '1' }, ratio: '1 : 1 : √3', tip: '30°・60°・90° を2つ並べた形' },
+    ];
+    const ADV = [
+      { title: '15°・75°・90°', kind: '直角三角形', L: 15, R: 90, side: { base: '2+√3', left: '√6+√2', right: '1' }, ratio: '1 : (2+√3) : (√6+√2)', tip: 'tan15° = 2 − √3、tan75° = 2 + √3' },
+      { title: '30°・75°・75°', kind: '二等辺三角形', L: 75, R: 75, side: { base: '√6−√2', left: '2', right: '2' }, out: ['L', 'R'], ratio: '(√6−√2) : 2 : 2', tip: '頂角30°。余弦定理で底辺が出る' },
+      { title: '45°・60°・75°', kind: '三角形', L: 60, R: 75, side: { base: '2', left: '1+√3', right: '√6' }, ratio: '2 : √6 : (1+√3)', tip: '45°・60°・75° の向かいの辺の順' },
+      { title: '36°・72°・72°', kind: '黄金三角形', L: 72, R: 72, side: { base: '1', left: '(1+√5)/2', right: '(1+√5)/2' }, out: ['L', 'R'], ratio: '1 : (1+√5)/2', tip: '底辺 : 等しい辺 ＝ 1 : 黄金比' },
+      { title: '108°・36°・36°', kind: '二等辺三角形', L: 36, R: 36, side: { base: '(1+√5)/2', left: '1', right: '1' }, ratio: '1 : (1+√5)/2', tip: '等しい辺 : 底辺 ＝ 1 : 黄金比' },
+      { title: '22.5°・67.5°・90°', kind: '直角三角形', L: 22.5, R: 90, side: { base: '1+√2', left: '√(4+2√2)', right: '1' }, ratio: '1 : (1+√2)', tip: 'tan22.5° = √2 − 1（2本の短い辺の比）' },
+    ];
+    const cardHtml = (c, adv) => `<section class="card${adv ? ' adv' : ''}"><h3>${c.title}<span class="kind">${c.kind}</span></h3>
+      ${triangle({ L: c.L, R: c.R, side: c.side, out: c.out || [] })}<p class="ratio">${c.ratio}</p><p class="tip">${c.tip}</p></section>`;
+    document.getElementById('basic-cards').innerHTML = BASIC.map((c) => cardHtml(c, false)).join('');
+    document.getElementById('adv-cards').innerHTML = ADV.map((c) => cardHtml(c, true)).join('');
+
+    /* ---------- 2ページ目：導き方 ---------- */
+    const s3 = Math.sqrt(3), s2 = Math.sqrt(2), phi = (1 + Math.sqrt(5)) / 2;
+    const goldH = Math.sqrt(phi * phi - 0.25);
+    const DERIVE = [
+      { title: '15°・75°：30°・60°・90° の外側に、二等辺三角形をつけたす',
+        fig: figure({ C: [0, 0], B: [0, 1], A: [s3, 0], D: [2 + s3, 0] }, { polys: [['C', 'D', 'B']], aux: [['A', 'B']], right: ['C'],
+          angles: { D: '15°' }, sides: [['B', 'C', '1'], ['C', 'A', '√3'], ['A', 'D', '2', true], ['A', 'B', '2']], names: { A: 'A', B: 'B', C: 'C', D: 'D' }, W: 240, H: 110 }),
+        steps: [`30°・60°・90° の △ABC（BC = 1、AB = 2、CA = ${rt(3)}）をかく`, 'CA を A の先へのばし、AD = AB = 2 となる点 D をとる', '△ABD は二等辺三角形なので ∠D = 30° ÷ 2 = 15°',
+          `△DBC で DC = 2 + ${rt(3)}、DB = ${rt(`1² + (2 + ${rt(3)})²`)} = ${rt(`8 + 4${rt(3)}`)} = ${rt(6)} + ${rt(2)}`,
+          `tan15° = ${fr('BC', 'DC')} = ${fr(1, `2 + ${rt(3)}`)} = 2 − ${rt(3)}`] },
+      { title: '36°・72°：角の二等分線で、同じ形の三角形をつくる',
+        fig: figure({ B: [0, 0], C: [1, 0], A: [0.5, goldH], D: [1 - (phi - 1) * 0.5 / phi, (phi - 1) * goldH / phi] }, { polys: [['B', 'C', 'A']], aux: [['B', 'D']],
+          angles: { A: '36°', C: '72°' }, sides: [['B', 'C', '1'], ['A', 'B', 'x']], names: { A: 'A', B: 'B', C: 'C', D: 'D' }, W: 200, H: 150 }),
+        steps: ['AB = AC = x、BC = 1 の黄金三角形で、∠B の二等分線と AC の交点を D とする', '△BCD も 36°・72°・72° の三角形で BD = BC = 1。△ABD は二等辺三角形で AD = BD = 1',
+          `△ABC と △BCD は同じ形なので ${fr('AB', 'BC')} = ${fr('BC', 'CD')}、つまり ${fr('x', 1)} = ${fr(1, 'x − 1')}`, `x² − x − 1 = 0、x > 0 より x = ${fr(`1 + ${rt(5)}`, 2)}（黄金比）`] },
+      { title: '45°・60°・75°：75° の頂点から垂線を下ろす',
+        fig: figure({ B: [0, 0], H: [1, 0], A: [1 + s3, 0], C: [1, s3] }, { polys: [['B', 'A', 'C']], aux: [['C', 'H']], right: [],
+          angles: { B: '60°', A: '45°' }, sides: [['B', 'H', '1', true], ['H', 'A', '√3', true], ['B', 'C', '2'], ['A', 'C', '√6'], ['C', 'H', '√3', true]], names: { A: 'A', B: 'B', C: 'C', H: 'H' }, W: 220, H: 120 }),
+        steps: ['C から AB に垂線 CH を下ろすと、△BCH は 30°・60°・90°、△ACH は 45°・45°・90°', `BC = 2 とすると BH = 1、CH = ${rt(3)}`, `AH = CH = ${rt(3)}、AC = ${rt(3)} × ${rt(2)} = ${rt(6)}`, `AB = BH + HA = 1 + ${rt(3)}`] },
+      { title: '22.5°：45°・45°・90° の外側に、二等辺三角形をつけたす',
+        fig: figure({ C: [0, 0], B: [0, 1], A: [1, 0], D: [1 + s2, 0] }, { polys: [['C', 'D', 'B']], aux: [['A', 'B']], right: ['C'],
+          angles: { D: '22.5°' }, sides: [['B', 'C', '1'], ['C', 'A', '1'], ['A', 'D', '√2', true], ['A', 'B', '√2']], names: { A: 'A', B: 'B', C: 'C', D: 'D' }, W: 220, H: 110 }),
+        steps: [`直角二等辺三角形 ABC（BC = CA = 1、AB = ${rt(2)}）をかく`, `CA を A の先へのばし、AD = AB = ${rt(2)} となる点 D をとる`, '△ABD は二等辺三角形なので ∠D = 45° ÷ 2 = 22.5°',
+          `tan22.5° = ${fr('BC', 'DC')} = ${fr(1, `1 + ${rt(2)}`)} = ${rt(2)} − 1`] },
+    ];
+    document.getElementById('derive').innerHTML = DERIVE.map((d) => `<section class="box"><h3>${d.title}</h3><div class="fig">${d.fig}</div><ol>${d.steps.map((s) => `<li>${s}</li>`).join('')}</ol></section>`).join('');
+
+    /* ---------- 2ページ目：値の表（計算で確かめたもの） ---------- */
+    const V = [
+      ['15°', fr(`${rt(6)} − ${rt(2)}`, 4), fr(`${rt(6)} + ${rt(2)}`, 4), nw(`2 − ${rt(3)}`)],
+      ['75°', fr(`${rt(6)} + ${rt(2)}`, 4), fr(`${rt(6)} − ${rt(2)}`, 4), nw(`2 + ${rt(3)}`)],
+      ['22.5°', fr(rt(`2 − ${rt(2)}`), 2), fr(rt(`2 + ${rt(2)}`), 2), nw(`${rt(2)} − 1`)],
+      ['67.5°', fr(rt(`2 + ${rt(2)}`), 2), fr(rt(`2 − ${rt(2)}`), 2), nw(`${rt(2)} + 1`)],
+      ['18°', fr(`${rt(5)} − 1`, 4), fr(rt(`10 + 2${rt(5)}`), 4), '—'],
+      ['36°', fr(rt(`10 − 2${rt(5)}`), 4), fr(`1 + ${rt(5)}`, 4), '—'],
+      ['54°', fr(`1 + ${rt(5)}`, 4), fr(rt(`10 − 2${rt(5)}`), 4), '—'],
+      ['72°', fr(rt(`10 + 2${rt(5)}`), 4), fr(`${rt(5)} − 1`, 4), '—'],
+    ];
+    const vrows = (rows) => `<tr><th>θ</th><th>sinθ</th><th>cosθ</th><th>tanθ</th></tr>${rows.map((r) => `<tr><th>${r[0]}</th><td class="f">${r[1]}</td><td class="f">${r[2]}</td><td class="f">${r[3]}</td></tr>`).join('')}`;
+    document.getElementById('value-table').innerHTML = vrows(V.slice(0, 4));
+    document.getElementById('value-table2').innerHTML = vrows(V.slice(4));
+
+    /* ---------- 3・4ページ目：練習問題と解答（答えは計算で確かめたもの） ---------- */
+    const TEST = [
+      { q: '下の図を使って、sin15° と cos15° の値を求めよ。（直角三角形の斜辺は √6 + √2）', fig: triangle({ L: 15, R: 90, side: { base: '2+√3', left: '√6+√2', right: '1' }, W: 220, H: 90 }),
+        a: `sin15° = ${fr(`${rt(6)} − ${rt(2)}`, 4)}、cos15° = ${fr(`${rt(6)} + ${rt(2)}`, 4)}`, s: `sin15° = ${fr(1, `${rt(6)} + ${rt(2)}`)}、分母を有理化（${rt(6)} − ${rt(2)} をかける）。cos15° = ${fr(`2 + ${rt(3)}`, `${rt(6)} + ${rt(2)}`)} も同じように有理化` },
+      { q: 'tan75° の値を求めよ。', a: nw(`2 + ${rt(3)}`), s: `15°・75°・90° の三角形で、tan75° = ${fr(`2 + ${rt(3)}`, 1)}。または tan(45° + 30°) を加法定理で計算` },
+      { q: '△ABC で A = 45°、B = 60°、BC = 4 のとき、AB と CA の長さを求めよ。', fig: figure({ B: [0, 0], C: [1, 0], A: [Math.sin(75 * D) / Math.sin(45 * D) * Math.cos(60 * D), Math.sin(75 * D) / Math.sin(45 * D) * Math.sin(60 * D)] },
+          { polys: [['B', 'C', 'A']], angles: { B: '60°', A: '45°' }, sides: [['B', 'C', '4'], ['A', 'B', '?'], ['C', 'A', '?']], names: { A: 'A', B: 'B', C: 'C' }, W: 200, H: 130 }),
+        a: `AB = 2 + 2${rt(3)}、CA = 2${rt(6)}`, s: `C = 75°。辺の比 BC : CA : AB = 2 : ${rt(6)} : (1 + ${rt(3)}) を2倍する（C から AB に垂線を下ろしてもよい）` },
+      { q: '頂角 A が 36°、AB = AC = 2 の二等辺三角形で、底辺 BC の長さを求めよ。', a: nw(`${rt(5)} − 1`), s: `底辺 : 等しい辺 = 1 : ${fr(`1 + ${rt(5)}`, 2)} より BC = 2 × ${fr(2, `1 + ${rt(5)}`)} = ${rt(5)} − 1` },
+      { q: 'cos36° の値を求めよ。', a: fr(`1 + ${rt(5)}`, 4), s: `108°・36°・36° の三角形（等しい辺 1、底辺 ${fr(`1 + ${rt(5)}`, 2)}）で、頂点から底辺に垂線を下ろすと cos36° = ${fr(`1 + ${rt(5)}`, 4)}` },
+      { q: 'sin18° の値を求めよ。', a: fr(`${rt(5)} − 1`, 4), s: `黄金三角形（底辺 1、等しい辺 x = ${fr(`1 + ${rt(5)}`, 2)}）で、頂点から底辺に垂線を下ろすと sin18° = ${fr(1, '2x')} = ${fr(1, `1 + ${rt(5)}`)} = ${fr(`${rt(5)} − 1`, 4)}` },
+      { q: 'tan22.5° の値を求めよ。', a: nw(`${rt(2)} − 1`), s: `直角二等辺三角形の外側に二等辺三角形をつけたす（2ページ目）。tan22.5° = ${fr(1, `1 + ${rt(2)}`)} = ${rt(2)} − 1` },
+      { q: '頂角が 30°、等しい辺が 2 の二等辺三角形の、底辺の長さと面積を求めよ。', a: `底辺 ${rt(6)} − ${rt(2)}、面積 1`, s: `余弦定理：底辺² = 2² + 2² − 2 × 2 × 2 × cos30° = 8 − 4${rt(3)}、底辺 = ${rt(`8 − 4${rt(3)}`)} = ${rt(6)} − ${rt(2)}。面積 = ${fr(1, 2)} × 2 × 2 × sin30° = 1` },
+    ];
+    document.getElementById('test').innerHTML = TEST.map((t) => `<li><span class="q">${t.q}${t.fig ? `<div class="fig">${t.fig}</div>` : ''}</span><span class="ansbox"></span></li>`).join('');
+    document.getElementById('answers').innerHTML = TEST.map((t) => `<li><span class="a">${t.a}</span><br>${t.s}</li>`).join('');
+  </script>
+</body>
+</html>
