@@ -22,19 +22,20 @@
       --quad: #6b4bd6;
       --trig: #2f6b3a;
       --tfunc: #6d3f8f;
+      --data: #1f6f8b;
       --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
       --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #0e161c; --grid: rgb(228 236 241 / 0.04); --surface: #16212a; --ink: #e4ecf1; --muted: #94a5b2; --line: #2a3945;
-        --drill: #6ea0ff; --comb: #3cc2b2; --prob: #9aa8ff; --pat: #ff9a6b; --quad: #b9a4ff; --trig: #86cf8f; --tfunc: #c9a2ea;
+        --drill: #6ea0ff; --comb: #3cc2b2; --prob: #9aa8ff; --pat: #ff9a6b; --quad: #b9a4ff; --trig: #86cf8f; --tfunc: #c9a2ea; --data: #6cc4e3;
         color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
       --bg: #0e161c; --grid: rgb(228 236 241 / 0.04); --surface: #16212a; --ink: #e4ecf1; --muted: #94a5b2; --line: #2a3945;
-      --drill: #6ea0ff; --comb: #3cc2b2; --prob: #9aa8ff; --pat: #ff9a6b; --quad: #b9a4ff; --trig: #86cf8f; --tfunc: #c9a2ea;
+      --drill: #6ea0ff; --comb: #3cc2b2; --prob: #9aa8ff; --pat: #ff9a6b; --quad: #b9a4ff; --trig: #86cf8f; --tfunc: #c9a2ea; --data: #6cc4e3;
       color-scheme: dark;
     }
 
@@ -99,6 +100,7 @@
     .quad { --c: var(--quad); }
     .trig { --c: var(--trig); }
     .tfunc { --c: var(--tfunc); }
+    .data { --c: var(--data); }
     a:focus-visible { outline: 3px solid var(--c, var(--ink)); outline-offset: 3px; border-radius: 4px; }
     @media (max-width: 420px) {
       .app { grid-template-columns: 44px 1fr; gap: 4px 12px; }
@@ -137,6 +139,15 @@
         <span class="icon" aria-hidden="true">θ</span>
         <a class="main" href="trig/"><strong>三角比ナビ</strong><span>sin・cos・tan の定義から、単位円、正弦定理・余弦定理、面積まで。図で確かめる・ドリル</span></a>
         <p class="extra"><a href="trig/print.html">印刷用プリント（まとめ＋確認テスト＋解答）</a> ・ <a href="trig/special-angles.html">発展資料：有名角の三角形</a></p>
+      </li>
+    </ul>
+
+    <h2>高校数学Ⅰ ・ データの分析</h2>
+    <ul class="apps">
+      <li class="app data">
+        <span class="icon" aria-hidden="true">x̄</span>
+        <a class="main" href="data/"><strong>データ分析ラボ</strong><span>代表値・箱ひげ図・分散と標準偏差・相関係数・仮説検定。データを入れて分析、動かして確かめる、ドリル</span></a>
+        <p class="extra"><a href="data/print.html">印刷用プリント（まとめ＋確認テスト＋解答）</a></p>
       </li>
     </ul>
 

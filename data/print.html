@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データの分析まとめ（プリント）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <style>
+    /* A4 縦のプリント。1〜2ページ目がまとめ、そのあと確認テストと解答 */
+    :root {
+      --ink: #1b2430;
+      --muted: #5d6b78;
+      --line: #b9c4cd;
+      --soft: #e8f2f6;
+      --accent: #1f6f8b;
+      --accent-soft: #dcebf1;
+      --warn: #b4441c;
+      --ng: #c0322b;
+      --surface: #ffffff;
+      --c-sin: #c2344a;
+      --c-tan: #a86a00;
+      --font-body: "Zen Kaku Gothic New", "IPAGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    @page { size: A4; margin: 9mm 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 9pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet { max-width: 186mm; margin: 0 auto; padding: 8mm 0; }
+    @media screen { body { background: #e7ebee; } .sheet { background: #fff; padding: 12mm; margin: 12px auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); } }
+    @media print { .no-print { display: none !important; } .sheet { padding: 0; } }
+    .page-break { break-before: page; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2.5px solid var(--ink); padding-bottom: 4px; }
+    h1 { font-family: "Zen Maru Gothic", "IPAGothic", sans-serif; font-size: 14.5pt; margin: 0; line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 9pt; margin: 0 0 2px; }
+    .name { font-size: 9.5pt; white-space: nowrap; }
+    .name span { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 9mm; text-align: center; }
+    .name .n { min-width: 34mm; }
+    h2 { font-size: 11.5pt; margin: 8px 0 4px; padding-left: 7px; border-left: 4px solid var(--accent); line-height: 1.3; }
+    h2 small { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
+
+    .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 1px 0.08em; }
+    .frac > span { padding: 0.02em 0.28em; }
+    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.04em; }
+    .nw { white-space: nowrap; }
+    .rt { display: inline-block; position: relative; padding-left: 0.62em; white-space: nowrap; line-height: 1.15; }
+    .rt-in { display: inline-block; border-top: 0.075em solid currentColor; padding: 0.1em 0.08em 0 0.05em; line-height: 1.15; }
+    .rt-sign { position: absolute; left: 0; top: 0; width: 0.66em; height: 100%; overflow: visible; }
+    .rt-sign path { fill: none; stroke: currentColor; stroke-width: 0.075em; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .box { border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; break-inside: avoid; }
+    .box h3 { margin: 0 0 3px; font-size: 10pt; color: var(--accent); }
+    .box p { margin: 2px 0; }
+    .box .f { font-size: 10.5pt; }
+    .note { color: var(--muted); font-size: 8.3pt; }
+    .ex { background: var(--soft); border-radius: 4px; padding: 3px 7px; margin-top: 4px; font-size: 8.5pt; }
+
+    /* グラフ（アプリと同じ部品） */
+    .chart { display: block; width: 100%; height: auto; margin: 2px auto; }
+    .chart .ch-axis { stroke: var(--muted); stroke-width: 1.2; }
+    .chart .ch-grid { stroke: var(--line); stroke-width: 0.8; }
+    .chart .ch-tick, .chart .ch-label { fill: var(--muted); font-size: 12px; font-family: var(--font-body); }
+    .chart .ch-label { fill: var(--ink); font-weight: 700; }
+    .chart .ch-box { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.6; }
+    .chart .ch-whisk { stroke: var(--ink); stroke-width: 1.6; }
+    .chart .ch-med { stroke: var(--c-sin); stroke-width: 3; }
+    .chart .ch-mean { fill: var(--c-tan); }
+    .chart .ch-out { fill: #fff; stroke: var(--c-sin); stroke-width: 2; }
+    .chart .ch-dot { fill: var(--accent); fill-opacity: 0.85; }
+    .chart .ch-bar { fill: var(--accent); fill-opacity: 0.45; stroke: var(--accent); stroke-width: 1; }
+    .chart .ch-meanline { stroke: var(--c-tan); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .anno text { font-family: var(--font-body); font-size: 12px; fill: var(--ink); }
+    .anno text.k { font-weight: 700; }
+    .anno text.r { fill: var(--accent); font-weight: 700; }
+    .anno line, .anno path { stroke: var(--muted); stroke-width: 1; fill: none; }
+    .anno .br { stroke: var(--accent); stroke-width: 1.4; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: 3px 5px; }
+    th { background: var(--soft); }
+    table.which th { text-align: left; width: 42%; }
+    table.which th, table.which td { padding: 1px 5px; font-size: 8.3pt; line-height: 1.35; }
+    table.mini { width: auto; font-variant-numeric: tabular-nums; }
+    table.mini th, table.mini td { text-align: center; padding: 1px 6px; }
+
+    .pitfalls { border: 1.5px solid var(--warn); border-radius: 6px; padding: 4px 10px; margin-top: 8px; break-inside: avoid; }
+    .pitfalls h2 { border: 0; padding: 0; margin: 0 0 2px; color: var(--warn); }
+    .pitfalls ul { margin: 0; padding-left: 1.2em; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; font-size: 8pt; line-height: 1.32; }
+    .pitfalls li { break-inside: avoid; }
+
+    /* 確認テスト */
+    .test { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; }
+    .test > li { counter-increment: q; border-bottom: 1px dashed var(--line); padding: 5px 0 5px 2.4em; position: relative; display: grid; grid-template-columns: 1fr 34mm; gap: 8px; align-items: end; break-inside: avoid; min-height: 17mm; }
+    .test > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; top: 5px; font-weight: 700; }
+    .test .q { align-self: start; }
+    .test .q .chart { max-width: 88mm; margin: 3px 0 0; }
+    .test .q .chart[aria-label="散布図"] { max-width: 62mm; }
+    .test .q table { width: auto; margin-top: 3px; }
+    .test .q table td, .test .q table th { padding: 1px 7px; text-align: center; }
+    .test .tag { color: var(--muted); font-size: 7.8pt; }
+    .test .ansbox { border: 1px solid var(--ink); height: 12mm; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 3px; font-size: 8pt; color: var(--muted); }
+    .opts { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 2px 10px; }
+    .opts.svg { grid-template-columns: 1fr 1fr; }
+    .opts li { display: flex; gap: 5px; align-items: center; }
+    .opts li b { flex: none; }
+    .opts.svg .chart { max-width: 62mm; margin: 0; }
+    .answers { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; columns: 2; column-gap: 7mm; }
+    .answers > li { counter-increment: q; padding: 4px 0 4px 2.4em; position: relative; border-bottom: 1px dashed var(--line); break-inside: avoid; font-size: 8.6pt; }
+    .answers > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+    .answers .a { font-weight: 700; color: var(--accent); margin-right: 6px; }
+    .answers .m { font-weight: 700; }
+    .answers ol { margin: 2px 0 0; padding-left: 1.4em; }
+
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #1b2430; }
+    .toolbar button, .toolbar a { font: inherit; font-size: 10.5pt; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 0; background: #fff; color: #1b2430; cursor: pointer; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" onclick="window.print()">印刷する</button>
+    <button type="button" id="reroll">確認テストの問題を作り直す</button>
+    <button type="button" id="order-toggle"></button>
+    <a href="./">練習アプリへ</a>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ データの分析</p>
+        <h1>① 代表値・度数分布・箱ひげ図</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+
+    <h2>代表値<small>データ全体を1つの値で表す</small></h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>平均値・中央値・最頻値</h3>
+        <p class="f">平均値 x̄ = <span class="frac"><span>x₁ + x₂ + … + xₙ</span><span>n</span></span>（合計 ÷ 個数）</p>
+        <p><b>中央値</b>：小さい順に並べた真ん中の値。偶数個なら真ん中2つの平均。</p>
+        <p><b>最頻値</b>：最も多く現れる値。</p>
+        <p class="note">平均値は外れ値の影響を受けやすく、中央値は受けにくい。</p>
+      </div>
+      <div class="box">
+        <h3>例：3, 5, 6, 6, 9, 10, 17（7個）</h3>
+        <p>平均値 = <span class="frac"><span>56</span><span>7</span></span> = <b>8</b>　中央値 = 4番目 = <b>6</b>　最頻値 = <b>6</b></p>
+        <p class="note">大きい値 17 に引っぱられて、平均値が中央値より大きくなっている（右にすそが長い分布）。</p>
+        <h3 style="margin-top:5px">分布の形と代表値</h3>
+        <p>右にすそが長い → <b>平均値 &gt; 中央値</b>　左にすそが長い → <b>平均値 &lt; 中央値</b></p>
+      </div>
+    </div>
+
+    <h2>度数分布表とヒストグラム</h2>
+    <div class="grid2">
+      <div class="box">
+        <p>データを「○以上 △未満」の<b>階級</b>に分け、各階級の個数（<b>度数</b>）を数えた表が<b>度数分布表</b>。それを柱で表したグラフが<b>ヒストグラム</b>。</p>
+        <p><b>階級値</b>：階級の真ん中の値　<b>相対度数</b> = 度数 ÷ 全体の個数</p>
+        <p><b>累積度数</b>：その階級までの度数の合計</p>
+        <p class="f">度数分布表の平均値 = <span class="frac"><span>(階級値 × 度数) の合計</span><span>度数の合計</span></span></p>
+        <p class="note">階級の幅を変えると、ヒストグラムの見え方も変わる。</p>
+      </div>
+      <div class="box" id="freq-ex"></div>
+    </div>
+
+    <h2>四分位数と箱ひげ図</h2>
+    <div class="box">
+      <div class="grid2" style="gap:10px">
+        <div>
+          <p>小さい順に並べて4等分する位置の値を<b>四分位数</b>という。</p>
+          <p><b>Q₁</b>（第1四分位数）＝前半の中央値　<b>Q₂</b> ＝中央値　<b>Q₃</b>（第3四分位数）＝後半の中央値</p>
+          <p>個数が<b>奇数</b>のときは、<b>中央値を除いて</b>前半・後半に分ける。</p>
+          <p class="f">範囲 = 最大値 − 最小値　　四分位範囲 = Q₃ − Q₁</p>
+          <p><b>外れ値</b>：Q₁ − 1.5 ×（四分位範囲）より小さい値、または Q₃ + 1.5 ×（四分位範囲）より大きい値</p>
+        </div>
+        <div id="quart-ex"></div>
+      </div>
+      <div id="box-fig"></div>
+      <p class="note">箱の中にデータの真ん中の約半分が入る。箱ひげ図から平均値や山の数は分からない（平均値を + などで書き加えることもある）。</p>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ データの分析</p>
+        <h1>② 分散・相関・仮説検定</h1>
+      </div>
+    </header>
+
+    <h2>分散と標準偏差<small>ちらばりの大きさを1つの値で表す</small></h2>
+    <div class="grid2">
+      <div class="box">
+        <p><b>偏差</b> = 値 − 平均値（偏差の合計はいつも 0）</p>
+        <p class="f">分散 s² = <span class="frac"><span>(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)²</span><span>n</span></span></p>
+        <p class="f">s² = (x² の平均値) − (x の平均値)²</p>
+        <p class="f">標準偏差 s = <span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">分散</span></span></p>
+        <p class="note">標準偏差は元のデータと同じ単位。大きいほどちらばりが大きい。</p>
+      </div>
+      <div class="box">
+        <h3>例：2, 4, 6, 8（平均値 5）</h3>
+        <table class="mini">
+          <tr><th>x</th><td>2</td><td>4</td><td>6</td><td>8</td><th>合計</th></tr>
+          <tr><th>偏差</th><td>−3</td><td>−1</td><td>1</td><td>3</td><td>0</td></tr>
+          <tr><th>偏差²</th><td>9</td><td>1</td><td>1</td><td>9</td><td>20</td></tr>
+        </table>
+        <p>分散 = <span class="frac"><span>20</span><span>4</span></span> = 5　標準偏差 = <span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">5</span></span></p>
+        <h3 style="margin-top:5px">変量の変換 y = ax + b</h3>
+        <p class="f">ȳ = a x̄ + b　　sᵧ = |a| sₓ　　sᵧ² = a² sₓ²</p>
+        <p class="note">全部に b を足しても、ちらばり（分散・標準偏差）は変わらない。</p>
+      </div>
+    </div>
+
+    <h2>散布図と相関係数<small>2つの量の関係を調べる</small></h2>
+    <div class="grid2">
+      <div class="box">
+        <p class="f">共分散 sₓᵧ = <span class="frac"><span class="nw">(x₁ − x̄)(y₁ − ȳ) + … + (xₙ − x̄)(yₙ − ȳ)</span><span>n</span></span></p>
+        <p class="f">相関係数 r = <span class="frac"><span>sₓᵧ</span><span>sₓ sᵧ</span></span>　（−1 ≦ r ≦ 1）</p>
+        <p>r が 1 に近い：<b>強い正の相関</b>（右上がり）<br>r が −1 に近い：<b>強い負の相関</b>（右下がり）<br>r が 0 に近い：相関がほとんどない</p>
+        <p class="note">相関があっても、因果関係（原因と結果）があるとは限らない。</p>
+      </div>
+      <div class="box">
+        <div id="scatter-ex" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; text-align:center"></div>
+      </div>
+    </div>
+
+    <h2>仮説検定の考え方<small>結果が偶然かどうかを判断する</small></h2>
+    <div class="box">
+      <p>① 主張したいこと（例：表が出やすい）と<b>反対の仮説</b>を立てる（例：「コインは公正」）</p>
+      <p>② その仮説のもとで、<b>実際の結果以上のことが起こる確率</b>を求める（シミュレーションや計算）</p>
+      <p>③ その確率が<b>基準（5% など）以下</b>なら、めったに起こらないことが起きたと考え、仮説は<b>正しくないと判断</b>する。基準より大きければ、仮説が<b>正しくないとは言えない</b>。</p>
+      <p class="ex" id="test-ex"></p>
+    </div>
+
+    <h2>何を知りたい？ → 使う値・グラフ</h2>
+    <table class="which" id="which"></table>
+
+    <div class="pitfalls">
+      <h2>まちがえやすいポイント</h2>
+      <ul id="pitfalls"></ul>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ データの分析</p>
+        <h1>確認テスト</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+    <p class="sub" style="margin-top:6px">割り切れない値は、指示がなければ小数第3位を四捨五入（√ を使った答えでもよい）。選ぶ問題は記号で答えよう。（<span id="test-order"></span>・全<span id="test-count"></span>問）</p>
+    <ol class="test" id="test"></ol>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学Ⅰ ・ データの分析</p>
+        <h1>確認テスト 解答</h1>
+      </div>
+    </header>
+    <ol class="answers" id="answers"></ol>
+  </div>
+
+  <script src="data.js?v=20261130"></script>
+  <script>
+    'use strict';
+    // 確認テストは同じ問題を印刷できるように、乱数の種を URL（?seed=）で固定する
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const params = new URLSearchParams(location.search);
+    const seed = Number(params.get('seed')) || 2026;
+    const $ = (id) => document.getElementById(id);
+
+    // ---- まとめのページの図（固定のデータ） ----
+    const FREQ = [62, 48, 75, 71, 55, 83, 67, 90, 58, 72, 66, 79, 44, 69, 74, 87, 63, 77, 52, 70];
+    const rows = freqTable(FREQ, 10, 40);
+    $('freq-ex').innerHTML = `<h3>例：20人のテストの得点</h3>${histogramSVG(rows, { W: 400, H: 118, range: { lo: 40, hi: 100, step: 10 } })}
+      <table class="mini" style="width:100%; font-size:7.6pt"><tr><th>階級（点）</th><th>階級値</th><th>度数</th><th>相対度数</th><th>累積度数</th></tr>
+      ${rows.map((r) => `<tr><td>${r.a} 以上 ${r.b} 未満</td><td>${r.mid}</td><td>${r.f}</td><td>${fmt(r.rel, 2)}</td><td>${r.cum}</td></tr>`).join('')}</table>`;
+
+    const QD = [2, 4, 5, 7, 8, 9, 11, 12, 15];
+    const q = quartiles(QD);
+    $('quart-ex').innerHTML = `<p><b>例</b>（9個）：${QD.map((v, i) => (i === 4 ? `<b style="color:var(--c-sin)">[${v}]</b>` : v)).join(', ')}</p>
+      <p>中央値 Q₂ = <b>${fmt(q.q2)}</b>（5番目）<br>前半 2, 4, 5, 7 → Q₁ = <span class="frac"><span>4 + 5</span><span>2</span></span> = <b>${fmt(q.q1)}</b><br>後半 9, 11, 12, 15 → Q₃ = <span class="frac"><span>11 + 12</span><span>2</span></span> = <b>${fmt(q.q3)}</b></p>
+      <p>範囲 = 15 − 2 = ${fmt(q.max - q.min)}　四分位範囲 = ${fmt(q.q3)} − ${fmt(q.q1)} = ${fmt(q.q3 - q.q1)}</p>`;
+
+    // 箱ひげ図の各部分の名前（例のデータの箱ひげ図に書き込む）
+    (function boxFig() {
+      const W = 760, L = 20, R = W - 20, lo = 0, hi = 16;
+      const X = (v) => L + ((v - lo) / (hi - lo)) * (R - L);
+      const cy = 64, h = 26;
+      let g = '';
+      g += `<line x1="${X(q.min)}" y1="${cy}" x2="${X(q.q1)}" y2="${cy}" class="ch-whisk"/><line x1="${X(q.q3)}" y1="${cy}" x2="${X(q.max)}" y2="${cy}" class="ch-whisk"/>`;
+      g += `<line x1="${X(q.min)}" y1="${cy - h / 2.6}" x2="${X(q.min)}" y2="${cy + h / 2.6}" class="ch-whisk"/><line x1="${X(q.max)}" y1="${cy - h / 2.6}" x2="${X(q.max)}" y2="${cy + h / 2.6}" class="ch-whisk"/>`;
+      g += `<rect x="${X(q.q1)}" y="${cy - h / 2}" width="${X(q.q3) - X(q.q1)}" height="${h}" class="ch-box"/>`;
+      g += `<line x1="${X(q.q2)}" y1="${cy - h / 2}" x2="${X(q.q2)}" y2="${cy + h / 2}" class="ch-med"/>`;
+      g += xAxis(X, lo, hi, 1, 104, W);
+      let a = '';
+      [['最小値', q.min], ['Q₁', q.q1], ['中央値 Q₂', q.q2], ['Q₃', q.q3], ['最大値', q.max]].forEach(([t, v]) => {
+        a += `<text x="${X(v)}" y="16" text-anchor="middle" class="k">${t}</text><text x="${X(v)}" y="30" text-anchor="middle">${fmt(v)}</text><line x1="${X(v)}" y1="34" x2="${X(v)}" y2="${cy - h / 2 - 2}" stroke-dasharray="2 2"/>`;
+      });
+      const br = (x1, x2, y, t) => `<path class="br" d="M${x1} ${y - 5} V${y} H${x2} V${y - 5}"/><text x="${(x1 + x2) / 2}" y="${y + 13}" text-anchor="middle" class="r">${t}</text>`;
+      a += br(X(q.q1), X(q.q3), 140, `四分位範囲（箱の長さ）= ${fmt(q.q3 - q.q1)}`);
+      a += br(X(q.min), X(q.max), 172, `範囲（全体の長さ）= ${fmt(q.max - q.min)}`);
+      $('box-fig').innerHTML = `<svg class="chart" viewBox="0 0 ${W} 190" role="img" aria-label="箱ひげ図の各部分">${g}<g class="anno">${a}</g></svg>`;
+    })();
+
+    // 相関の強さの例（固定の乱数で作る）
+    Math.random = mulberry32(7);
+    $('scatter-ex').innerHTML = [[0.9, '強い正の相関'], [0, '相関がほとんどない'], [-0.8, '強い負の相関']].map(([r, t]) => {
+      let d; do { d = correlated(30, r); } while (Math.abs(corr(d.x, d.y) - r) > 0.04);
+      return `<div>${scatterSVG(d.x, d.y, { W: 200, H: 112, means: false })}<div style="font-size:8pt"><b>r ≈ ${fmt(corr(d.x, d.y), 2)}</b><br>${t}</div></div>`;
+    }).join('');
+
+    $('test-ex').innerHTML = `<b>例</b>　コインを 20 回投げて表が 15 回。仮説「公正」のもとで 15 回以上表が出る確率は約 ${fmt(binomTail(20, 15) * 100, 1)}% ≦ 5% → 仮説は正しくないと判断（表が出やすい）。<br>
+      表が 13 回なら、13 回以上の確率は約 ${fmt(binomTail(20, 13) * 100, 1)}% &gt; 5% → 「公正でない」とは言えない（「公正だと証明された」わけでもない）。`;
+    $('which').innerHTML = `<tr><th>知りたいこと</th><th>使う値・グラフ</th></tr>${WHICH.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}`;
+    $('pitfalls').innerHTML = PITFALLS.map((p) => `<li>${p}</li>`).join('');
+
+    // ---- 確認テスト：すべての問題パターンから1問ずつ ----
+    // ?order=random のときは順番を並べかえ、分野名を出さない
+    // （問題を全部作ってから並べかえるので、同じ seed ならどちらの順番でも同じ問題になる）
+    Math.random = mulberry32(seed);
+    const randomOrder = params.get('order') === 'random';
+    const test = GENS.map((g) => ({ g, ...g.make() }));
+    if (randomOrder) {
+      for (let i = test.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [test[i], test[j]] = [test[j], test[i]]; }
+    }
+    const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ'];
+    const isSvg = (o) => o.trim().startsWith('<svg');
+    const ansText = (a) => (a.kind === 'choice' ? KANA[a.correct] + (isSvg(a.html) ? '' : `　${a.html}`) : a.html);
+    $('test-count').textContent = test.length;
+    $('test-order').textContent = randomOrder ? '順番はランダム' : '分野ごとの順番';
+    $('test').innerHTML = test.map((t) => {
+      const opts = t.ans.kind === 'choice'
+        ? `<ul class="opts ${isSvg(t.ans.options[0]) ? 'svg' : ''}">${t.ans.options.map((o, i) => `<li><b>${KANA[i]}</b>${o}</li>`).join('')}</ul>` : '';
+      return `<li><span class="q">${t.q.replace(/\n/g, '<br>')}${randomOrder ? '' : ` <span class="tag">［${TOPICS[t.g.t].name}］</span>`}${t.fig || ''}${opts}</span>
+        <span class="ansbox"></span></li>`;
+    }).join('');
+    $('answers').innerHTML = test.map((t) => `
+      <li><span class="a">${ansText(t.ans)}</span><span class="m">${t.g.title}</span>（${t.g.id}）
+        <ol>${t.steps.map((s) => `<li>${s}</li>`).join('')}</ol></li>`).join('');
+
+    const orderToggle = $('order-toggle');
+    orderToggle.textContent = randomOrder ? '問題を分野ごとの順番に戻す' : '問題の順番をランダムにする';
+    orderToggle.addEventListener('click', () => {
+      if (randomOrder) params.delete('order'); else params.set('order', 'random');
+      location.search = params.toString();
+    });
+    $('reroll').addEventListener('click', () => {
+      params.set('seed', String(Math.floor(Date.now() % 100000)));
+      location.search = params.toString();
+    });
+  </script>
+</body>
+</html>
