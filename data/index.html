@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>データ分析ラボ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261130">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand">データ分析ラボ</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#guide" data-view="guide">公式</a>
+        <a href="#analyze" data-view="analyze">分析</a>
+        <a href="#lab" data-view="lab">確かめる</a>
+        <a href="#drill" data-view="drill">ドリル</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ホーム -->
+    <section id="view-home" class="view">
+      <p class="back-link"><a href="../">← アプリ一覧へ</a></p>
+      <div class="hero">
+        <p class="eyebrow">数学Ⅰ ・ データの分析</p>
+        <h1>データ分析ラボ</h1>
+        <p class="lead">授業で集めたデータを入れれば、代表値・箱ひげ図・分散・相関係数がその場で計算されます。点を動かして確かめたり、ドリルで練習したりもできます。</p>
+      </div>
+      <h2 class="small-h">コーナー</h2>
+      <ol class="steps">
+        <li><a href="#guide" class="step"><span class="step-no">1</span><span><strong>公式まとめ・見分け方</strong><small>何を知りたいときに、どの値・グラフを使うか</small></span></a></li>
+        <li><a href="#analyze" class="step"><span class="step-no">2</span><span><strong>データを入れて分析</strong><small>貼り付けたデータの代表値・四分位数・分散・相関係数を、計算の途中も表示</small></span></a></li>
+        <li><a href="#lab" class="step"><span class="step-no">3</span><span><strong>動かして確かめる</strong><small>平均と中央値、ヒストグラムと箱ひげ図、相関係数あて、変量の変換、仮説検定</small></span></a></li>
+        <li><a href="#drill" class="step"><span class="step-no">4</span><span><strong>ドリル</strong><small>17パターンの問題がランダムに出る。解説つき</small><span class="stat" id="stat-drill"></span></span></a></li>
+      </ol>
+      <p class="print-link"><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
+    </section>
+
+    <!-- 公式まとめ -->
+    <section id="view-guide" class="view" hidden>
+      <h2>公式まとめ・見分け方</h2>
+      <p class="sub">何を知りたいかで、使う値やグラフが決まります。</p>
+      <div class="flow">
+        <h3>何を知りたい？ → 使う値・グラフ</h3>
+        <div class="table-wrap"><table class="which" id="which"></table></div>
+      </div>
+      <div class="fgrid">
+        <article class="fcard">
+          <h3>代表値</h3>
+          <p class="formula">平均値 x̄ = <span class="frac"><span>x₁ + x₂ + … + xₙ</span><span>n</span></span></p>
+          <p><b>中央値</b>：小さい順に並べた真ん中の値（偶数個なら真ん中2つの平均）</p>
+          <p><b>最頻値</b>：最も多く現れる値（度数分布表では、度数が最大の階級の階級値）</p>
+        </article>
+        <article class="fcard">
+          <h3>度数分布表とヒストグラム</h3>
+          <p>データを「○以上 △未満」の<b>階級</b>に分け、各階級の個数（<b>度数</b>）を数える。</p>
+          <p>階級の真ん中の値が<b>階級値</b>。度数分布表の平均値は <span class="formula">(階級値 × 度数) の合計 ÷ 度数の合計</span></p>
+          <p class="ex">相対度数 = 度数 ÷ 全体の個数。累積度数 = その階級までの度数の合計。</p>
+        </article>
+        <article class="fcard">
+          <h3>四分位数と箱ひげ図</h3>
+          <p>小さい順に並べて4等分する位置の値：<b>Q₁</b>（前半の中央値）、<b>Q₂</b>（中央値）、<b>Q₃</b>（後半の中央値）</p>
+          <p class="ex">個数が奇数のときは、中央値を除いて前半・後半に分ける。</p>
+          <p class="formula">範囲 = 最大値 − 最小値　四分位範囲 = Q₃ − Q₁</p>
+          <p>外れ値：Q₁ − 1.5(Q₃ − Q₁) より小さいか、Q₃ + 1.5(Q₃ − Q₁) より大きい値</p>
+        </article>
+        <article class="fcard">
+          <h3>分散と標準偏差</h3>
+          <p class="formula">分散 s² = <span class="frac"><span>(x₁ − x̄)² + … + (xₙ − x̄)²</span><span>n</span></span></p>
+          <p class="formula">s² = (x² の平均値) − (x の平均値)²</p>
+          <p class="formula">標準偏差 s = <span class="rt"><svg class="rt-sign" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 15 L3 13.3 L6.2 23.5 L10 0.6"/></svg><span class="rt-in">分散</span></span></p>
+          <p class="ex">偏差 = 値 − 平均値。標準偏差は元のデータと同じ単位。</p>
+        </article>
+        <article class="fcard">
+          <h3>変量の変換 y = ax + b</h3>
+          <p class="formula">ȳ = a x̄ + b</p>
+          <p class="formula">sᵧ = |a| sₓ　sᵧ² = a² sₓ²</p>
+          <p class="ex">全部に b を足しても、ちらばり（分散・標準偏差）は変わらない。</p>
+        </article>
+        <article class="fcard">
+          <h3>散布図と相関係数</h3>
+          <p class="formula">共分散 sₓᵧ = <span class="frac"><span class="nw" style="font-size:.85em">(x₁−x̄)(y₁−ȳ) + … + (xₙ−x̄)(yₙ−ȳ)</span><span>n</span></span></p>
+          <p class="formula">相関係数 r = <span class="frac"><span>sₓᵧ</span><span>sₓ sᵧ</span></span>　（−1 ≦ r ≦ 1）</p>
+          <p class="ex">r が 1 に近い：強い正の相関（右上がり）。−1 に近い：強い負の相関（右下がり）。0 に近い：相関がほとんどない。</p>
+        </article>
+        <article class="fcard">
+          <h3>仮説検定の考え方</h3>
+          <p>① 主張と反対の仮説を立てる（例：「コインは公正」）</p>
+          <p>② その仮説のもとで、実際の結果以上のことが起こる確率を求める（シミュレーションなど）</p>
+          <p>③ 確率が基準（5% など）以下なら、仮説は正しくないと判断する。基準より大きければ、正しくないとは言えない。</p>
+        </article>
+      </div>
+      <div class="pitfalls">
+        <h3>まちがえやすいポイント</h3>
+        <ul id="pitfalls-list"></ul>
+      </div>
+    </section>
+
+    <!-- データを入れて分析 -->
+    <section id="view-analyze" class="view" hidden>
+      <h2>データを入れて分析</h2>
+      <p class="sub">数値を、スペース・カンマ・改行のどれかで区切って入力します。表計算ソフトの列をそのまま貼り付けてもかまいません。</p>
+      <div class="chips lab-tabs" role="tablist" aria-label="分析の種類">
+        <label class="chip"><input type="radio" name="an-mode" value="one" checked>1つのデータ</label>
+        <label class="chip"><input type="radio" name="an-mode" value="groups">グループ比較</label>
+        <label class="chip"><input type="radio" name="an-mode" value="two">2つのデータ（相関）</label>
+      </div>
+
+      <div id="an-one">
+        <div class="panel">
+          <label class="label" for="one-data">データ</label>
+          <textarea class="datain" id="one-data" spellcheck="false"></textarea>
+          <p class="sample-label">例（架空のデータ）を入れる</p>
+          <div class="chips" id="one-samples"></div>
+        </div>
+        <div id="one-result"></div>
+      </div>
+
+      <div id="an-groups" hidden>
+        <div class="panel">
+          <div class="in-grid" id="group-inputs"></div>
+          <p class="sample-label">例（架空のデータ）を入れる</p>
+          <div class="chips"><button type="button" class="chip sample" id="group-sample">3クラスのテストの得点</button></div>
+        </div>
+        <div id="groups-result"></div>
+      </div>
+
+      <div id="an-two" hidden>
+        <div class="panel">
+          <div class="in-grid">
+            <label>x の名前<input type="text" id="x-name" value="x"></label>
+            <label>y の名前<input type="text" id="y-name" value="y"></label>
+          </div>
+          <div class="in-grid" style="margin-top:8px">
+            <label>x のデータ<textarea class="datain" id="x-data" spellcheck="false"></textarea></label>
+            <label>y のデータ（x と同じ順番・同じ個数）<textarea class="datain" id="y-data" spellcheck="false"></textarea></label>
+          </div>
+          <p class="sample-label">例（架空のデータ）を入れる</p>
+          <div class="chips" id="two-samples"></div>
+        </div>
+        <div id="two-result"></div>
+      </div>
+    </section>
+
+    <!-- 動かして確かめる -->
+    <section id="view-lab" class="view" hidden>
+      <h2>動かして確かめる</h2>
+      <div class="chips lab-tabs" role="tablist" aria-label="確かめること">
+        <label class="chip"><input type="radio" name="lab-mode" value="mm" checked>平均と中央値</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="hb">ヒストグラムと箱ひげ図</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="cr">相関係数あて</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="tf">変量の変換</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="ht">仮説検定</label>
+      </div>
+
+      <div class="panel" id="lab-mm">
+        <h3>平均値と中央値</h3>
+        <p class="sub">点をドラッグして動かしてみよう。1つの点を大きくはなすと、平均値と中央値はどう変わる？</p>
+        <div id="mm-chart"></div>
+        <p class="legend"><span><i style="background:var(--c-tan)"></i>平均値</span><span><i style="background:var(--c-sin)"></i>中央値</span></p>
+        <div class="stats" id="mm-stats"></div>
+        <div class="tools"><button type="button" class="btn" id="mm-out">1つを大きくはなす</button><button type="button" class="btn ghost" id="mm-reset">もとに戻す</button></div>
+      </div>
+
+      <div class="panel" id="lab-hb" hidden>
+        <h3>ヒストグラムと箱ひげ図</h3>
+        <p class="sub">同じデータを、ヒストグラムと箱ひげ図で表しています（60個、架空のデータ）。形のちがいを見くらべよう。</p>
+        <div class="chips" id="hb-shapes"></div>
+        <div id="hb-chart"></div>
+        <p class="lab-note" id="hb-note"></p>
+        <div class="tools"><button type="button" class="btn" id="hb-new">同じ形で新しいデータ</button></div>
+      </div>
+
+      <div class="panel" id="lab-cr" hidden>
+        <h3>相関係数あて</h3>
+        <p class="sub">散布図を見て、相関係数に最も近いものを選ぼう。</p>
+        <div class="score"><span>正解 <b id="cr-ok">0</b> / <b id="cr-all">0</b></span></div>
+        <div id="cr-chart"></div>
+        <div class="choices" id="cr-choices"></div>
+        <p class="lab-note" id="cr-note"></p>
+        <div class="tools"><button type="button" class="btn primary" id="cr-next">次の散布図</button></div>
+      </div>
+
+      <div class="panel" id="lab-tf" hidden>
+        <h3>変量の変換 y = ax + b</h3>
+        <p class="sub">x のデータ（10個）のすべての値に同じ計算をして y を作ります。a と b を変えると、平均値と標準偏差はどう変わる？</p>
+        <div class="sliders">
+          <label>a = <b id="tf-a-t"></b><input type="range" id="tf-a" min="-3" max="3" step="0.5" value="2"></label>
+          <label>b = <b id="tf-b-t"></b><input type="range" id="tf-b" min="-30" max="30" step="5" value="10"></label>
+        </div>
+        <div id="tf-chart"></div>
+        <div class="table-wrap"><table class="calc" id="tf-table"></table></div>
+      </div>
+
+      <div class="panel" id="lab-ht" hidden>
+        <h3>仮説検定：このコインは表が出やすい？</h3>
+        <p class="sub">コインを n 回投げたら、表が k 回出た。「コインは公正（表の確率 1/2）」という仮説のもとで、k 回以上表が出ることはどのくらい起こるかを、シミュレーションで調べよう。</p>
+        <div class="row-ctrl">
+          <label>投げる回数 n <input type="number" id="ht-n" min="5" max="100" value="30"></label>
+          <label>表が出た回数 k <input type="number" id="ht-k" min="0" max="100" value="21"></label>
+          <label>基準 <select id="ht-alpha"><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></label>
+        </div>
+        <div class="tools"><button type="button" class="btn primary" id="ht-run">公正なコインで<span class="nw">1000回シミュレーション</span></button></div>
+        <div id="ht-chart"></div>
+        <div id="ht-result"></div>
+      </div>
+    </section>
+
+    <!-- ドリル -->
+    <section id="view-drill" class="view" hidden>
+      <h2>ドリル</h2>
+      <p class="sub">問題は毎回ランダムに作られます。小数の答えはそのまま（例：62.5）、平方根は √ で入力します。</p>
+      <div class="filters">
+        <div class="chips" id="drill-topics" role="group" aria-label="分野"></div>
+        <div class="chips" id="drill-level" role="radiogroup" aria-label="レベル">
+          <label class="chip"><input type="radio" name="drill-level" value="1" checked>基本</label>
+          <label class="chip"><input type="radio" name="drill-level" value="2">標準</label>
+          <label class="chip"><input type="radio" name="drill-level" value="all">ぜんぶ</label>
+        </div>
+      </div>
+      <div id="drill-trainer"></div>
+    </section>
+  </main>
+  <script src="data.js?v=20261130"></script>
+  <script src="app.js?v=20261130"></script>
+</body>
+</html>
