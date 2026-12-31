@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>数列ナビ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261231">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand">数列ナビ</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#puzzle" data-view="puzzle">導入</a>
+        <a href="#guide" data-view="guide">公式</a>
+        <a href="#lab" data-view="lab">確かめる</a>
+        <a href="#drill" data-view="drill">ドリル</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ホーム -->
+    <section id="view-home" class="view">
+      <p class="back-link"><a href="../">← アプリ一覧へ</a></p>
+      <div class="hero">
+        <p class="eyebrow">数学B ・ 数列</p>
+        <h1>数列ナビ</h1>
+        <p class="lead">等差数列・等比数列から、Σ の計算、階差数列、漸化式、数学的帰納法まで。「数列や式がどんな形か」で、使う公式と解き方が決まります。</p>
+      </div>
+      <h2 class="small-h">おすすめの順番</h2>
+      <ol class="steps">
+        <li><a href="#puzzle" class="step"><span class="step-no">0</span><span><strong>導入：規則性を見つけよう</strong><small>IQテストや適性検査のような問題。数字や図形の並びから規則を見つけて、選択肢から選ぶ</small><span class="stat" id="stat-puzzle"></span></span></a></li>
+        <li><a href="#guide" class="step"><span class="step-no">1</span><span><strong>公式まとめ・見分け方</strong><small>問題の形から解き方を選ぶ表、公式カード、まちがえやすいポイント</small></span></a></li>
+        <li><a href="#lab" class="step"><span class="step-no">2</span><span><strong>動かして確かめる</strong><small>等差・等比の棒グラフ、和の公式のしくみ、Σの展開、階差数列、漸化式、数学的帰納法のドミノ</small></span></a></li>
+        <li><a href="#drill" class="step"><span class="step-no">3</span><span><strong>ドリル</strong><small>23パターンの問題がランダムに出る。一般項は n の式のまま入力できる</small><span class="stat" id="stat-drill"></span></span></a></li>
+      </ol>
+      <p class="print-link"><a href="puzzle-print.html">導入「規則性を見つけよう」のプリントを開く →</a><br><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
+    </section>
+
+    <!-- 公式まとめ -->
+    <section id="view-puzzle" class="view" hidden>
+      <h2>導入：規則性を見つけよう</h2>
+      <p class="sub">数字や図形が、ある規則にしたがって並んでいます。規則を見つけて、? に入るものを選びましょう。答えたあとに、規則と「数列ではどう考えるか」が出ます。</p>
+      <div class="filters">
+        <div class="chips" id="puzzle-kind" role="radiogroup" aria-label="問題の種類">
+          <label class="chip"><input type="radio" name="puzzle-kind" value="all" checked>ぜんぶ</label>
+          <label class="chip"><input type="radio" name="puzzle-kind" value="num">数字</label>
+          <label class="chip"><input type="radio" name="puzzle-kind" value="fig">図形</label>
+        </div>
+        <div class="chips" id="puzzle-mode" role="radiogroup" aria-label="出し方">
+          <label class="chip"><input type="radio" name="puzzle-mode" value="10" checked>10問チャレンジ</label>
+          <label class="chip"><input type="radio" name="puzzle-mode" value="free">どんどん解く</label>
+        </div>
+      </div>
+      <div id="puzzle-trainer"></div>
+    </section>
+
+    <section id="view-guide" class="view" hidden>
+      <h2>公式まとめ・見分け方</h2>
+      <p class="sub">数列や式の「形」を見れば、使う公式が決まります。</p>
+      <div class="flow">
+        <h3>こんな形なら → この解き方</h3>
+        <div class="table-wrap"><table class="which" id="which"></table></div>
+      </div>
+      <div class="fgrid">
+        <article class="fcard">
+          <h3>等差数列（初項 a、公差 d）</h3>
+          <p class="formula">a<sub>n</sub> = a + (n − 1)d</p>
+          <p class="formula">S<sub>n</sub> = <span class="frac"><span>n(a + a<sub>n</sub>)</span><span>2</span></span> = <span class="frac"><span>n{2a + (n − 1)d}</span><span>2</span></span></p>
+          <p class="ex">和は「項数 ×（初項 + 末項）÷ 2」。a, b, c が等差数列 ⇔ 2b = a + c</p>
+        </article>
+        <article class="fcard">
+          <h3>等比数列（初項 a、公比 r）</h3>
+          <p class="formula">a<sub>n</sub> = ar<sup>n−1</sup></p>
+          <p class="formula">S<sub>n</sub> = <span class="frac"><span>a(r<sup>n</sup> − 1)</span><span>r − 1</span></span>　（r ≠ 1）</p>
+          <p class="ex">r = 1 なら S<sub>n</sub> = na。a, b, c が等比数列 ⇔ b² = ac</p>
+        </article>
+        <article class="fcard">
+          <h3>Σ の公式</h3>
+          <p class="formula"><span class="sig"><small>n</small><span class="s">Σ</span><small>k=1</small></span>c = nc　　<span class="sig"><small>n</small><span class="s">Σ</span><small>k=1</small></span>k = <span class="frac"><span>n(n + 1)</span><span>2</span></span></p>
+          <p class="formula"><span class="sig"><small>n</small><span class="s">Σ</span><small>k=1</small></span>k² = <span class="frac"><span>n(n + 1)(2n + 1)</span><span>6</span></span></p>
+          <p class="formula"><span class="sig"><small>n</small><span class="s">Σ</span><small>k=1</small></span>k³ = <span class="nw">{<span class="frac"><span>n(n + 1)</span><span>2</span></span>}²</span></p>
+          <p class="formula"><span class="sig"><small>n</small><span class="s">Σ</span><small>k=1</small></span>r<sup>k−1</sup> = <span class="frac"><span>r<sup>n</sup> − 1</span><span>r − 1</span></span></p>
+          <p class="ex">Σ(pa<sub>k</sub> + qb<sub>k</sub>) = pΣa<sub>k</sub> + qΣb<sub>k</sub> と分けられる。</p>
+        </article>
+        <article class="fcard">
+          <h3>いろいろな数列の和</h3>
+          <p><b>分数</b>：部分分数に分けて消し合う</p>
+          <p class="formula"><span class="frac"><span>1</span><span>k(k + 1)</span></span> = <span class="frac"><span>1</span><span>k</span></span> − <span class="frac"><span>1</span><span>k + 1</span></span></p>
+          <p><b>(等差)×(等比)</b>：S − rS を計算すると、等比数列の和が現れる</p>
+        </article>
+        <article class="fcard">
+          <h3>階差数列と、和からの一般項</h3>
+          <p>b<sub>n</sub> = a<sub>n+1</sub> − a<sub>n</sub>（階差数列）とすると、n ≥ 2 のとき</p>
+          <p class="formula">a<sub>n</sub> = a<sub>1</sub> + <span class="sig"><small>n−1</small><span class="s">Σ</span><small>k=1</small></span>b<sub>k</sub></p>
+          <p>和 S<sub>n</sub> が分かっているとき：a<sub>1</sub> = S<sub>1</sub>、n ≥ 2 で a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub></p>
+          <p class="ex">どちらも n ≥ 2 の式。n = 1 でも成り立つか確かめる。</p>
+        </article>
+        <article class="fcard">
+          <h3>漸化式</h3>
+          <p>a<sub>n+1</sub> = a<sub>n</sub> + d → 等差　　a<sub>n+1</sub> = ra<sub>n</sub> → 等比</p>
+          <p>a<sub>n+1</sub> = a<sub>n</sub> + f(n) → 階差型（a<sub>n</sub> = a<sub>1</sub> + Σf(k)）</p>
+          <p>a<sub>n+1</sub> = pa<sub>n</sub> + q → α = pα + q を解くと</p>
+          <p class="formula">a<sub>n+1</sub> − α = p(a<sub>n</sub> − α)</p>
+          <p class="ex">{a<sub>n</sub> − α} が公比 p の等比数列になる。</p>
+        </article>
+        <article class="fcard">
+          <h3>数学的帰納法</h3>
+          <p>自然数 n についての命題 P(n) を証明するとき</p>
+          <p>① n = 1 のとき成り立つことを示す</p>
+          <p>② n = k のとき成り立つと<b>仮定</b>して、n = k + 1 のときも成り立つことを示す</p>
+          <p class="ex">①・② から、すべての自然数 n で成り立つ（ドミノ倒しのイメージ）。</p>
+        </article>
+      </div>
+      <div class="pitfalls">
+        <h3>まちがえやすいポイント</h3>
+        <ul id="pitfalls-list"></ul>
+      </div>
+    </section>
+
+    <!-- 動かして確かめる -->
+    <section id="view-lab" class="view" hidden>
+      <h2>動かして確かめる</h2>
+      <div class="chips lab-tabs" role="tablist" aria-label="確かめること">
+        <label class="chip"><input type="radio" name="lab-mode" value="ag" checked>等差・等比</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="sum">和の公式のしくみ</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="sig">Σ を展開</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="dif">階差数列</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="rec">漸化式</label>
+        <label class="chip"><input type="radio" name="lab-mode" value="ind">数学的帰納法</label>
+      </div>
+
+      <div class="panel" id="lab-ag">
+        <h3>等差数列・等比数列</h3>
+        <p class="sub">初項と公差（公比）を変えると、項の並び方がどう変わるかを見よう。</p>
+        <div class="chips" role="radiogroup" aria-label="数列の種類">
+          <label class="chip"><input type="radio" name="ag-type" value="a" checked>等差数列</label>
+          <label class="chip"><input type="radio" name="ag-type" value="g">等比数列</label>
+        </div>
+        <div class="sliders">
+          <label>初項 a = <b id="ag-a-t"></b><input type="range" id="ag-a" min="-10" max="10" step="1" value="2"></label>
+          <label id="ag-d-wrap">公差 d = <b id="ag-d-t"></b><input type="range" id="ag-d" min="-5" max="5" step="1" value="3"></label>
+          <label id="ag-r-wrap" hidden>公比 r = <b id="ag-r-t"></b><input type="range" id="ag-r" min="-2" max="2" step="0.5" value="1.5"></label>
+        </div>
+        <p class="big-formula" id="ag-formula"></p>
+        <div id="ag-chart"></div>
+        <div class="stats" id="ag-stats"></div>
+        <p class="lab-note" id="ag-note"></p>
+      </div>
+
+      <div class="panel" id="lab-sum" hidden>
+        <h3>等差数列の和のしくみ</h3>
+        <p class="sub">同じ数列を逆に並べて足すと、どの行も「初項 + 末項」になり、長方形ができます。だから和は長方形の半分。</p>
+        <div class="sliders">
+          <label>初項 a = <b id="sum-a-t"></b><input type="range" id="sum-a" min="1" max="5" step="1" value="2"></label>
+          <label>公差 d = <b id="sum-d-t"></b><input type="range" id="sum-d" min="0" max="3" step="1" value="1"></label>
+          <label>項数 n = <b id="sum-n-t"></b><input type="range" id="sum-n" min="2" max="8" step="1" value="5"></label>
+        </div>
+        <div id="sum-chart"></div>
+        <p class="legend"><span><i style="background:var(--accent)"></i>もとの数列</span><span><i style="background:var(--c-cos)"></i>逆に並べた数列</span></p>
+        <div id="sum-calc" class="calc-lines"></div>
+      </div>
+
+      <div class="panel" id="lab-sig" hidden>
+        <h3>Σ を展開してみる</h3>
+        <p class="sub">Σ は「k に 1, 2, 3, … を順に入れて足す」という記号です。式と n を選ぶと、足し算の形と公式の値が並びます。</p>
+        <div class="chips" id="sig-funcs" role="radiogroup" aria-label="Σ の中の式"></div>
+        <div class="sliders">
+          <label>n = <b id="sig-n-t"></b><input type="range" id="sig-n" min="1" max="10" step="1" value="5"></label>
+        </div>
+        <div id="sig-out" class="calc-lines"></div>
+      </div>
+
+      <div class="panel" id="lab-dif" hidden>
+        <h3>階差数列を調べる</h3>
+        <p class="sub">数列を入れると、となりどうしの差（階差数列）を計算します。差や比が一定になる段を探そう。</p>
+        <label class="label" for="dif-in">数列（スペースかカンマで区切る）</label>
+        <input type="text" class="ans wide" id="dif-in" value="1, 2, 5, 10, 17, 26, 37" spellcheck="false" autocomplete="off">
+        <div class="chips" id="dif-samples" style="margin-top:8px"></div>
+        <div id="dif-out"></div>
+      </div>
+
+      <div class="panel" id="lab-rec" hidden>
+        <h3>漸化式 a<sub>n+1</sub> = pa<sub>n</sub> + q</h3>
+        <p class="sub">p と q と a<sub>1</sub> を変えて、項がどう動くかを見よう。点線の α（α = pα + q の解）との差 a<sub>n</sub> − α は、毎回 p 倍になります。</p>
+        <div class="sliders">
+          <label>p = <b id="rec-p-t"></b><input type="range" id="rec-p" min="-2" max="3" step="0.5" value="2"></label>
+          <label>q = <b id="rec-q-t"></b><input type="range" id="rec-q" min="-6" max="6" step="1" value="-3"></label>
+          <label>a<sub>1</sub> = <b id="rec-a-t"></b><input type="range" id="rec-a" min="-6" max="10" step="1" value="4"></label>
+        </div>
+        <p class="big-formula" id="rec-formula"></p>
+        <div id="rec-chart"></div>
+        <div class="table-wrap"><table class="calc" id="rec-table"></table></div>
+        <p class="lab-note" id="rec-note"></p>
+      </div>
+
+      <div class="panel" id="lab-ind" hidden>
+        <h3>数学的帰納法はドミノ倒し</h3>
+        <p class="sub">1 + 3 + 5 + … + (2n − 1) = n² …(*) を証明します。① と ② の両方がそろうと、すべてのドミノが倒れます。</p>
+        <div class="tools">
+          <button type="button" class="btn" id="ind-1">① n = 1 のとき</button>
+          <button type="button" class="btn" id="ind-2">② n = k → n = k + 1</button>
+          <button type="button" class="btn ghost" id="ind-reset">はじめから</button>
+        </div>
+        <div id="ind-fig"></div>
+        <div id="ind-text" class="calc-lines"></div>
+      </div>
+    </section>
+
+    <!-- ドリル -->
+    <section id="view-drill" class="view" hidden>
+      <h2>ドリル</h2>
+      <p class="sub">問題は毎回ランダムに作られます。一般項は n の式のまま入力します（累乗は ^ を使って 2^(n−1) のように）。</p>
+      <div class="filters">
+        <div class="chips" id="drill-topics" role="group" aria-label="分野"></div>
+        <div class="chips" id="drill-level" role="radiogroup" aria-label="レベル">
+          <label class="chip"><input type="radio" name="drill-level" value="1" checked>基本</label>
+          <label class="chip"><input type="radio" name="drill-level" value="2">標準</label>
+          <label class="chip"><input type="radio" name="drill-level" value="all">ぜんぶ</label>
+        </div>
+      </div>
+      <div id="drill-trainer"></div>
+    </section>
+  </main>
+  <script src="data.js?v=20261231"></script>
+  <script src="puzzle.js?v=20261231"></script>
+  <script src="app.js?v=20261231"></script>
+</body>
+</html>
