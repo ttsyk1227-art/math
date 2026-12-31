@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>規則性を見つけよう（プリント）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <style>
+    /* A4 縦のプリント。1〜2ページ目がまとめ、そのあと確認テストと解答 */
+    :root {
+      --ink: #1b2430;
+      --muted: #5d6b78;
+      --line: #b9c4cd;
+      --soft: #fbeff4;
+      --accent: #a3305f;
+      --accent-soft: #f6e3eb;
+      --warn: #b4441c;
+      --ng: #c0322b;
+      --surface: #ffffff;
+      --c-sin: #c2344a;
+      --c-tan: #a86a00;
+      --font-body: "Zen Kaku Gothic New", "IPAGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    @page { size: A4; margin: 9mm 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 9pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet { max-width: 186mm; margin: 0 auto; padding: 8mm 0; }
+    @media screen { body { background: #e7ebee; } .sheet { background: #fff; padding: 12mm; margin: 12px auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); } }
+    @media print { .no-print { display: none !important; } .sheet { padding: 0; } }
+    .page-break { break-before: page; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2.5px solid var(--ink); padding-bottom: 4px; }
+    h1 { font-family: "Zen Maru Gothic", "IPAGothic", sans-serif; font-size: 14.5pt; margin: 0; line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 9pt; margin: 0 0 2px; }
+    .name { font-size: 9.5pt; white-space: nowrap; }
+    .name span { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 9mm; text-align: center; }
+    .name .n { min-width: 34mm; }
+    h2 { font-size: 11.5pt; margin: 8px 0 4px; padding-left: 7px; border-left: 4px solid var(--accent); line-height: 1.3; }
+    h2 small { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
+
+    .f { font-family: "Cambria Math", "Times New Roman", "IPAMincho", serif; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 1px 0.08em; }
+    .frac > span { padding: 0.02em 0.28em; }
+    .frac > span:last-child { border-top: 0.08em solid currentColor; padding-top: 0.04em; }
+    .nw { white-space: nowrap; }
+    .rt { display: inline-block; position: relative; padding-left: 0.62em; white-space: nowrap; line-height: 1.15; }
+    .rt-in { display: inline-block; border-top: 0.075em solid currentColor; padding: 0.1em 0.08em 0 0.05em; line-height: 1.15; }
+    .rt-sign { position: absolute; left: 0; top: 0; width: 0.66em; height: 100%; overflow: visible; }
+    .rt-sign path { fill: none; stroke: currentColor; stroke-width: 0.075em; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .box { border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; break-inside: avoid; }
+    .box h3 { margin: 0 0 3px; font-size: 10pt; color: var(--accent); }
+    .box p { margin: 2px 0; }
+    .box .f { font-size: 10.5pt; }
+    .note { color: var(--muted); font-size: 8.3pt; }
+    .ex { background: var(--soft); border-radius: 4px; padding: 3px 7px; margin-top: 4px; font-size: 8.5pt; }
+
+    /* グラフ（アプリと同じ部品） */
+    .chart { display: block; width: 100%; height: auto; margin: 2px auto; }
+    .chart .ch-axis { stroke: var(--muted); stroke-width: 1.2; }
+    .chart .ch-grid { stroke: var(--line); stroke-width: 0.8; }
+    .chart .ch-tick, .chart .ch-label { fill: var(--muted); font-size: 12px; font-family: var(--font-body); }
+    .chart .ch-label { fill: var(--ink); font-weight: 700; }
+    .chart .ch-box { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.6; }
+    .chart .ch-whisk { stroke: var(--ink); stroke-width: 1.6; }
+    .chart .ch-med { stroke: var(--c-sin); stroke-width: 3; }
+    .chart .ch-mean { fill: var(--c-tan); }
+    .chart .ch-out { fill: #fff; stroke: var(--c-sin); stroke-width: 2; }
+    .chart .ch-dot { fill: var(--accent); fill-opacity: 0.85; }
+    .chart .ch-bar { fill: var(--accent); fill-opacity: 0.45; stroke: var(--accent); stroke-width: 1; }
+    .chart .ch-meanline { stroke: var(--c-tan); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .anno text { font-family: var(--font-body); font-size: 12px; fill: var(--ink); }
+    .anno text.k { font-weight: 700; }
+    .anno text.r { fill: var(--accent); font-weight: 700; }
+    .anno line, .anno path { stroke: var(--muted); stroke-width: 1; fill: none; }
+    .anno .br { stroke: var(--accent); stroke-width: 1.4; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: 3px 5px; }
+    th { background: var(--soft); }
+    table.which th { text-align: left; width: 42%; }
+    table.which th, table.which td { padding: 1px 5px; font-size: 8.3pt; line-height: 1.35; }
+    table.mini { width: auto; font-variant-numeric: tabular-nums; }
+    table.mini th, table.mini td { text-align: center; padding: 1px 6px; }
+
+    .pitfalls { border: 1.5px solid var(--warn); border-radius: 6px; padding: 4px 10px; margin-top: 8px; break-inside: avoid; }
+    .pitfalls h2 { border: 0; padding: 0; margin: 0 0 2px; color: var(--warn); }
+    .pitfalls ul { margin: 0; padding-left: 1.2em; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; font-size: 8pt; line-height: 1.32; }
+    .pitfalls li { break-inside: avoid; }
+
+    /* 確認テスト */
+    .test { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; }
+    .test > li { counter-increment: q; border-bottom: 1px dashed var(--line); padding: 5px 0 5px 2.4em; position: relative; display: grid; grid-template-columns: 1fr 34mm; gap: 8px; align-items: end; break-inside: avoid; min-height: 17mm; }
+    .test > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; top: 5px; font-weight: 700; }
+    .test .q { align-self: start; }
+    .test .q .chart { max-width: 88mm; margin: 3px 0 0; }
+    .test .q .chart[aria-label="散布図"] { max-width: 62mm; }
+    .test .q table { width: auto; margin-top: 3px; }
+    .test .q table td, .test .q table th { padding: 1px 7px; text-align: center; }
+    .test .tag { color: var(--muted); font-size: 7.8pt; }
+    .test .ansbox { border: 1px solid var(--ink); height: 12mm; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 3px; font-size: 8pt; color: var(--muted); }
+    .opts { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 2px 10px; }
+    .opts.svg { grid-template-columns: 1fr 1fr; }
+    .opts li { display: flex; gap: 5px; align-items: center; }
+    .opts li b { flex: none; }
+    .opts.svg .chart { max-width: 62mm; margin: 0; }
+    .answers { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: q; columns: 2; column-gap: 7mm; }
+    .answers > li { counter-increment: q; padding: 4px 0 4px 2.4em; position: relative; border-bottom: 1px dashed var(--line); break-inside: avoid; font-size: 8.6pt; }
+    .answers > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+    .answers .a { font-weight: 700; color: var(--accent); margin-right: 6px; }
+    .answers .m { font-weight: 700; }
+    .answers ol { margin: 2px 0 0; padding-left: 1.4em; }
+
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #1b2430; }
+    .toolbar button, .toolbar a { font: inherit; font-size: 10.5pt; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 0; background: #fff; color: #1b2430; cursor: pointer; text-decoration: none; }
+    /* 数列で追加 */
+    .sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 0.1em 0 0.04em; }
+    .sig .s { font-size: 1.45em; line-height: 0.95; font-family: "Cambria Math", "Times New Roman", serif; }
+    .sig small { font-size: 0.58em; }
+    sup, sub { line-height: 0; }
+    .chart .ch-val { fill: var(--ink); font-size: 11px; font-family: var(--font-body); }
+    .chart .ch-bar.neg { fill: #2563b0; stroke: #2563b0; }
+    .chart .ch-line { stroke: var(--c-tan); stroke-width: 2; stroke-dasharray: 6 4; }
+    .box .chart { max-width: 78mm; }
+    .test > li.ch { grid-template-columns: 1fr 22mm; }
+    .test .ansbox { justify-content: space-between; }
+    .test .ansbox .lead { align-self: center; font-size: 9pt; color: var(--ink); font-family: "Cambria Math", "Times New Roman", serif; }
+    .opts li { align-items: baseline; }
+    .answers > li { font-size: 7.8pt; line-height: 1.32; padding: 3px 0 3px 2.4em; }
+    .answers ol { margin: 1px 0 0; }
+    .answers .m { font-size: 7.6pt; }
+
+    /* 規則性の問題 */
+    .pz-list { list-style: none; counter-reset: q; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .pz-list > li { counter-increment: q; break-inside: avoid; border-bottom: 1px dashed var(--line); padding: 6px 0 7px 2.1em; position: relative; }
+    .pz-list > li::before { content: "(" counter(q) ")"; position: absolute; left: 0; top: 6px; font-weight: 700; font-size: 9pt; }
+    .pz-list .stem { margin: 0 0 3px; font-size: 9pt; }
+    .pz-seq { font-size: 12pt; font-weight: 700; margin: 2px 0 4px; line-height: 1.7; }
+    .pz-comma { margin-right: 0.15em; }
+    .pz-blank { display: inline-block; min-width: 1.8em; text-align: center; border: 1.5px dashed var(--accent); border-radius: 4px; color: var(--accent); line-height: 1.3; }
+    .pz-frames { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: flex-end; margin: 2px 0 4px; }
+    .pz-frames figure { margin: 0; display: grid; justify-items: center; }
+    .pz-frames figcaption { font-size: 6.5pt; color: var(--muted); }
+    .pz-svg { display: block; overflow: visible; }
+    .pz-frames .pz-svg { max-height: 15mm; width: auto; }
+    .pz-grid { display: grid; grid-template-columns: repeat(3, 13mm); gap: 1.5px; margin: 2px 0 4px; }
+    .pz-grid .pz-svg { width: 13mm; height: 13mm; }
+    .pz-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+    .pz-solid { fill: var(--ink); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+    .pz-soft { fill: #f6e3eb; stroke: var(--line); stroke-width: 1; }
+    .pz-thin { stroke: var(--line); stroke-width: 1; }
+    .pz-dot { fill: var(--accent); }
+    .pz-stick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+    .pz-cell { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+    .pz-q { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 6 5; }
+    .pz-qt { fill: var(--accent); font-size: 34px; font-weight: 700; }
+    .pz-opts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; padding: 0; list-style: none; font-size: 10pt; align-items: center; }
+    .pz-opts li { display: flex; align-items: center; gap: 3px; }
+    .pz-opts b { font-size: 8.5pt; }
+    .pz-opts .pz-svg { width: 13mm; height: 13mm; }
+    .pz-opts .frac { font-size: 9pt; }
+    .pz-ans { position: absolute; right: 0; bottom: 6px; width: 13mm; height: 8mm; border: 1.2px solid var(--ink); border-radius: 3px; }
+    .pz-tips { margin-top: 8px; }
+    .pz-answers { list-style: none; counter-reset: a; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .pz-answers > li { counter-increment: a; padding: 4px 0 4px 2.3em; border-bottom: 1px dashed var(--line); position: relative; font-size: 8pt; line-height: 1.4; break-inside: avoid; }
+    .pz-answers > li::before { content: "(" counter(a) ")"; position: absolute; left: 0; font-weight: 700; }
+    .pz-answers .a { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .pz-answers .a .pz-svg { display: inline-block; width: 9mm; height: 9mm; vertical-align: middle; }
+    .pz-answers .l { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" onclick="window.print()">印刷する</button>
+    <button type="button" id="reroll">問題を作り直す</button>
+    <button type="button" id="order-toggle"></button>
+    <a href="./#puzzle">練習アプリへ</a>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <div>
+        <p class="sub">数学B ・ 数列（導入）</p>
+        <h1>規則性を見つけよう</h1>
+      </div>
+      <p class="name"><span></span>年 <span></span>組 <span></span>番　名前 <span class="n"></span></p>
+    </header>
+    <p class="sub" style="margin-top:5px">数字や図形が、ある規則にしたがって並んでいます。? に入るもの（聞かれているもの）を選び、記号で右の枠に答えよう。（全<span id="count"></span>問）</p>
+    <ol class="pz-list" id="probs"></ol>
+    <div class="box pz-tips">
+      <h3>規則を見つけるときの順番</h3>
+      <p>① となりどうしの<b>差</b>を調べる　② となりどうしの<b>比</b>（何倍か）を調べる　③ 差の差（<b>階差</b>）を調べる　④ <b>前の2つ</b>との関係を調べる　⑤ <b>1つおき</b>に見る　⑥ 2乗・3乗・素数など、知っている数を思い出す</p>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <header>
+      <div>
+        <p class="sub">数学B ・ 数列（導入）</p>
+        <h1>規則性を見つけよう　解答</h1>
+      </div>
+    </header>
+    <ol class="pz-answers" id="answers"></ol>
+  </div>
+
+  <script src="data.js?v=20261231"></script>
+  <script src="puzzle.js?v=20261231"></script>
+  <script>
+    'use strict';
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const params = new URLSearchParams(location.search);
+    const seed = Number(params.get('seed')) || 2026;
+    const $ = (id) => document.getElementById(id);
+    Math.random = mulberry32(seed);
+    const randomOrder = params.get('order') === 'random';
+    const KANA = ['ア', 'イ', 'ウ', 'エ'];
+    const items = PUZZLES.map((g) => { const p = g.make(); return { g, p, ...puzzleOptions(p) }; });
+    if (randomOrder) for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+    $('count').textContent = items.length;
+    $('probs').innerHTML = items.map(({ p, options }) => `<li><p class="stem">${p.stem.replace('規則にしたがって並んでいる。', '')}</p>${p.fig}
+      <ul class="pz-opts">${options.map((o, i) => `<li><b>${KANA[i]}</b>${optHtml(p, o)}</li>`).join('')}</ul><span class="pz-ans"></span></li>`).join('');
+    $('answers').innerHTML = items.map(({ g, p, options, correct }) => `<li><span class="a">${KANA[correct]}　${optHtml(p, options[correct])}</span>（${g.name}）<br>${p.rule}<br><span class="l">数列では：${p.link}</span></li>`).join('');
+    const orderToggle = $('order-toggle');
+    orderToggle.textContent = randomOrder ? '問題を種類ごとの順番に戻す' : '問題の順番をランダムにする';
+    orderToggle.addEventListener('click', () => { if (randomOrder) params.delete('order'); else params.set('order', 'random'); location.search = params.toString(); });
+    $('reroll').addEventListener('click', () => { params.set('seed', String(Math.floor(Date.now() % 100000))); location.search = params.toString(); });
+  </script>
+</body>
+</html>

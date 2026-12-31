@@ -419,11 +419,105 @@ const drill = (function createDrill() {
 $('#drill-topics').addEventListener('change', drill.load);
 $('#drill-level').addEventListener('change', drill.load);
 
+/* ---------- 導入：規則性を見つけよう ---------- */
+const puzzle = (function createPuzzle() {
+  const root = $('#puzzle-trainer');
+  const KANA = ['ア', 'イ', 'ウ', 'エ'];
+  let cur = null, set = null, last = '';
+  const session = { ok: 0, all: 0, streak: 0 };
+  root.innerHTML = `
+    <div class="score" aria-live="polite">
+      <span class="pz-progress"></span>
+      <span>正解 <b class="s-ok">0</b> / <b class="s-all">0</b></span>
+      <span>連続正解 <b class="s-streak">0</b></span>
+    </div>
+    <article class="qcard pz-card">
+      <div class="body">
+        <div class="tags"></div>
+        <p class="qtext"></p>
+        <div class="pz-figure"></div>
+        <div class="pz-options" role="group" aria-label="選択肢"></div>
+        <div class="result" hidden></div>
+      </div>
+    </article>`;
+  const kind = () => (document.querySelector('#puzzle-kind input:checked') || {}).value || 'all';
+  const mode = () => (document.querySelector('#puzzle-mode input:checked') || {}).value || '10';
+  function next(forced) {
+    const pool = PUZZLES.filter((g) => kind() === 'all' || g.t === kind());
+    // 同じパターンが続かないようにする
+    let g = forced || pick(pool);
+    for (let i = 0; i < 5 && !forced && g.id === last && pool.length > 1; i++) g = pick(pool);
+    last = g.id;
+    const p = g.make();
+    cur = { g, p, ...puzzleOptions(p) };
+    $('.tags', root).innerHTML = `<span class="tag">${PUZZLE_TOPICS[g.t]}</span><span class="tag lv">${g.name}</span>`;
+    $('.qtext', root).innerHTML = p.stem;
+    $('.pz-figure', root).innerHTML = p.fig;
+    $('.pz-options', root).className = `pz-options${p.svg ? ' pics' : ''}`;
+    $('.pz-options', root).innerHTML = cur.options.map((o, i) => `<button type="button" class="btn choice pz-opt" data-i="${i}"><b class="kana">${KANA[i]}</b><span>${optHtml(p, o)}</span></button>`).join('');
+    $('.result', root).hidden = true;
+    progress();
+  }
+  function progress() {
+    $('.pz-progress', root).textContent = set ? `第 ${Math.min(set.done + 1, 10)} 問 / 10` : '';
+    $('.s-ok', root).textContent = session.ok;
+    $('.s-all', root).textContent = session.all;
+    $('.s-streak', root).textContent = session.streak;
+  }
+  function start() {
+    set = mode() === '10' ? { done: 0, ok: 0 } : null;
+    Object.assign(session, { ok: 0, all: 0, streak: 0 });
+    next();
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('.pz-opt');
+    if (b && !b.disabled) {
+      const i = Number(b.dataset.i), ok = i === cur.correct;
+      root.querySelectorAll('.pz-opt').forEach((x, j) => { x.disabled = true; if (j === cur.correct) x.classList.add('correct'); else if (j === i) x.classList.add('wrong'); });
+      session.all += 1;
+      if (ok) { session.ok += 1; session.streak += 1; } else session.streak = 0;
+      addStat('puzzle', ok);
+      let btn = '<button type="button" class="btn primary pz-next">次の問題へ</button>';
+      if (set) {
+        set.done += 1; if (ok) set.ok += 1;
+        if (set.done >= 10) btn = '<button type="button" class="btn primary pz-end">結果を見る</button>';
+      }
+      const r = $('.result', root);
+      r.innerHTML = `<p class="verdict ${ok ? 'ok' : 'ng'}">${ok ? '○ 正解！' : `× 不正解（正解は ${KANA[cur.correct]}）`}</p>
+        <p class="why"><b>規則</b>${cur.p.rule}</p>
+        <p class="pz-link"><b>数列では</b>${cur.p.link}</p>${btn}`;
+      r.hidden = false;
+      progress();
+      $('.pz-next, .pz-end', r).focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('.pz-next')) next();
+    if (e.target.closest('.pz-end')) {
+      const msg = set.ok === 10 ? 'パーフェクト！ 規則を見つける力は十分です。' : set.ok >= 7 ? 'よくできました。まちがえた種類をもう一度やってみよう。' : '規則の見つけ方（差・比・前の項との関係）を意識して、もう一度挑戦しよう。';
+      $('.tags', root).innerHTML = '';
+      $('.qtext', root).innerHTML = '';
+      $('.pz-figure', root).innerHTML = `<div class="pz-final"><p class="pz-score">${set.ok}<small> / 10 問正解</small></p><p>${msg}</p>
+        <p class="lab-note">規則を見つけるときの順番：① となりどうしの<b>差</b> → ② となりどうしの<b>比</b> → ③ 差の差（階差） → ④ 前の2つとの関係 → ⑤ 1つおきに見る</p></div>`;
+      $('.pz-options', root).innerHTML = '';
+      $('.result', root).innerHTML = '<button type="button" class="btn primary pz-again">もう一度 10 問</button> <a class="btn" href="#guide">数列の公式へ進む</a>';
+      set = null; progress();
+    }
+    if (e.target.closest('.pz-again')) start();
+  });
+  start();
+  // 確認用：指定したパターンの問題を出す
+  return { start, show: (id) => next(PUZZLES.find((g) => g.id === id)) };
+})();
+$('#puzzle-kind').addEventListener('change', puzzle.start);
+$('#puzzle-mode').addEventListener('change', puzzle.start);
+
 /* ---------- 画面の切りかえ ---------- */
-const VIEWS = ['home', 'guide', 'lab', 'drill'];
+const VIEWS = ['home', 'puzzle', 'guide', 'lab', 'drill'];
 function updateHome() {
   const t = loadStats().drill;
   $('#stat-drill').textContent = t && t.all ? `これまで ${t.all}問中 ${t.ok}問正解` : '';
+  const z = loadStats().puzzle;
+  $('#stat-puzzle').textContent = z && z.all ? `これまで ${z.all}問中 ${z.ok}問正解` : '';
 }
 function route() {
   const v = location.hash.slice(1);

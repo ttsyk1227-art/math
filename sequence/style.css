@@ -593,3 +593,37 @@ sup, sub { line-height: 0; }
 .chart .ind-arrow { fill: none; stroke: var(--c-tan); stroke-width: 1.6; }
 @media (prefers-reduced-motion: reduce) { .chart .domino { transition: none; } }
 .qtext .sig, .final .sig { font-size: 1.1em; }
+
+/* 導入：規則性を見つけよう */
+.pz-seq { font-size: 1.45rem; font-weight: 700; letter-spacing: 0.02em; margin: 6px 0 12px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+.pz-seq .frac { font-size: 0.85em; }
+.pz-comma { color: var(--muted); margin-right: 0.15em; }
+.pz-blank { display: inline-block; min-width: 1.9em; text-align: center; border: 2px dashed var(--accent); border-radius: 8px; color: var(--accent); padding: 0 6px; line-height: 1.4; }
+.pz-figure { margin: 4px 0 12px; overflow-x: auto; }
+.pz-frames { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+.pz-frames figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.pz-frames figcaption { font-size: 0.8rem; color: var(--muted); }
+.pz-grid { display: grid; grid-template-columns: repeat(3, 70px); gap: 4px; width: max-content; }
+.pz-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.pz-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.pz-solid { fill: var(--ink); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.pz-soft { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1; }
+.pz-thin { stroke: var(--line); stroke-width: 1; }
+.pz-dot { fill: var(--accent); }
+.pz-stick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.pz-cell { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.pz-q { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 6 5; }
+.pz-qt { fill: var(--accent); font-size: 34px; font-weight: 700; font-family: var(--font-body, sans-serif); }
+.pz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.pz-opt { display: flex; align-items: center; gap: 10px; min-height: 52px; font-size: 1.15rem; }
+.pz-opt .kana { flex: none; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; }
+.pz-options.pics .pz-opt { justify-content: flex-start; padding: 8px 10px; }
+.pz-options.pics .pz-opt svg { width: 76px; height: 76px; }
+.pz-link { margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--accent); font-size: 0.95rem; }
+.pz-link b { color: var(--accent); margin-right: 8px; }
+.pz-final { text-align: center; padding: 8px 0; }
+.pz-score { font-size: 2.6rem; font-weight: 700; color: var(--accent); margin: 0; }
+.pz-score small { font-size: 1rem; color: var(--muted); }
+.pz-final .lab-note { text-align: left; }
+.pz-progress:empty { display: none; }
+@media (min-width: 720px) { .pz-options { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pz-options:not(.pics) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

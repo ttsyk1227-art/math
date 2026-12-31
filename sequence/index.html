@@ -13,6 +13,7 @@
     <div class="topbar-inner">
       <a href="#home" class="brand">数列ナビ</a>
       <nav class="nav" aria-label="メニュー">
+        <a href="#puzzle" data-view="puzzle">導入</a>
         <a href="#guide" data-view="guide">公式</a>
         <a href="#lab" data-view="lab">確かめる</a>
         <a href="#drill" data-view="drill">ドリル</a>
@@ -31,14 +32,32 @@
       </div>
       <h2 class="small-h">おすすめの順番</h2>
       <ol class="steps">
+        <li><a href="#puzzle" class="step"><span class="step-no">0</span><span><strong>導入：規則性を見つけよう</strong><small>IQテストや適性検査のような問題。数字や図形の並びから規則を見つけて、選択肢から選ぶ</small><span class="stat" id="stat-puzzle"></span></span></a></li>
         <li><a href="#guide" class="step"><span class="step-no">1</span><span><strong>公式まとめ・見分け方</strong><small>問題の形から解き方を選ぶ表、公式カード、まちがえやすいポイント</small></span></a></li>
         <li><a href="#lab" class="step"><span class="step-no">2</span><span><strong>動かして確かめる</strong><small>等差・等比の棒グラフ、和の公式のしくみ、Σの展開、階差数列、漸化式、数学的帰納法のドミノ</small></span></a></li>
         <li><a href="#drill" class="step"><span class="step-no">3</span><span><strong>ドリル</strong><small>23パターンの問題がランダムに出る。一般項は n の式のまま入力できる</small><span class="stat" id="stat-drill"></span></span></a></li>
       </ol>
-      <p class="print-link"><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
+      <p class="print-link"><a href="puzzle-print.html">導入「規則性を見つけよう」のプリントを開く →</a><br><a href="print.html">印刷用プリント（まとめ2ページ＋確認テスト＋解答）を開く →</a><br><a href="print.html?order=random">確認テストの問題の順番がランダムなプリントを開く →</a></p>
     </section>
 
     <!-- 公式まとめ -->
+    <section id="view-puzzle" class="view" hidden>
+      <h2>導入：規則性を見つけよう</h2>
+      <p class="sub">数字や図形が、ある規則にしたがって並んでいます。規則を見つけて、? に入るものを選びましょう。答えたあとに、規則と「数列ではどう考えるか」が出ます。</p>
+      <div class="filters">
+        <div class="chips" id="puzzle-kind" role="radiogroup" aria-label="問題の種類">
+          <label class="chip"><input type="radio" name="puzzle-kind" value="all" checked>ぜんぶ</label>
+          <label class="chip"><input type="radio" name="puzzle-kind" value="num">数字</label>
+          <label class="chip"><input type="radio" name="puzzle-kind" value="fig">図形</label>
+        </div>
+        <div class="chips" id="puzzle-mode" role="radiogroup" aria-label="出し方">
+          <label class="chip"><input type="radio" name="puzzle-mode" value="10" checked>10問チャレンジ</label>
+          <label class="chip"><input type="radio" name="puzzle-mode" value="free">どんどん解く</label>
+        </div>
+      </div>
+      <div id="puzzle-trainer"></div>
+    </section>
+
     <section id="view-guide" class="view" hidden>
       <h2>公式まとめ・見分け方</h2>
       <p class="sub">数列や式の「形」を見れば、使う公式が決まります。</p>
@@ -207,6 +226,7 @@
     </section>
   </main>
   <script src="data.js?v=20261231"></script>
+  <script src="puzzle.js?v=20261231"></script>
   <script src="app.js?v=20261231"></script>
 </body>
 </html>
